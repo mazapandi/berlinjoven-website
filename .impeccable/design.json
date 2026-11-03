@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-03T22:30:00Z",
+  "title": "Design System: berlines.es",
+  "extensions": {
+    "colorMeta": {
+      "forest-ink": {
+        "role": "primary",
+        "displayName": "Forest Ink",
+        "tonalRamp": [
+          "#04160F",
+          "#0B3B2E",
+          "#1F5244",
+          "#3A6B5C",
+          "#5F8A7C",
+          "#8FAFA4",
+          "#C2D5CE",
+          "#E8F0EC"
+        ]
+      },
+      "forest-ink-soft": {
+        "role": "primary",
+        "displayName": "Forest Ink, Soft",
+        "tonalRamp": [
+          "#1A2A1E",
+          "#2E4535",
+          "#4A6B52",
+          "#62836A",
+          "#7F9C86",
+          "#A3BAA8",
+          "#CAD8CD",
+          "#ECF2ED"
+        ]
+      },
+      "notebook-paper": {
+        "role": "neutral",
+        "displayName": "Notebook Paper",
+        "tonalRamp": [
+          "#2B2822",
+          "#4D483E",
+          "#77705F",
+          "#A39A85",
+          "#C9BFA9",
+          "#E0D8C7",
+          "#F4EFE6",
+          "#FBF9F4"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "tonalRamp": [
+          "#2A261D",
+          "#4B4436",
+          "#746A55",
+          "#A0947A",
+          "#C6BA9F",
+          "#DCD2BD",
+          "#EBE4D5",
+          "#F7F3EB"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#29251C",
+          "#4A4334",
+          "#716651",
+          "#9C8F74",
+          "#BFB298",
+          "#D9D0BE",
+          "#E9E3D6",
+          "#F6F3EC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0D0D0D",
+          "#1A1A1A",
+          "#333333",
+          "#4D4D4D",
+          "#6E6E6E",
+          "#999999",
+          "#C7C7C7",
+          "#EDEDED"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink, Soft",
+        "tonalRamp": [
+          "#1C1C18",
+          "#33332D",
+          "#4A4A42",
+          "#64645A",
+          "#828277",
+          "#A6A69C",
+          "#CDCDC5",
+          "#EEEEEA"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "tonalRamp": [
+          "#22201B",
+          "#3B3933",
+          "#524F46",
+          "#696559",
+          "#8A8578",
+          "#ABA79B",
+          "#D1CEC5",
+          "#F0EFEA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; one italic Forest Ink accent phrase allowed."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Featured tour names and booking-block heading."
+      },
+      "headline-sm": {
+        "displayName": "Headline, Small",
+        "purpose": "Section headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Catalog card tour names."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Fact-ledger values and prices."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero and booking intro paragraphs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tour descriptions, max ~440px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked eyebrows, tags, fact keys."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase tracked button text."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "0.2s ease",
+        "purpose": "Background/colour shifts on buttons, cards and footer links."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "transform 0.2s; translateX(4px)",
+        "purpose": "Trailing arrow on primary buttons nudges right on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest Ink stamp-like button with trailing arrow; the main booking action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Reservar <span class=\"ds-arrow\">→</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #0B3B2E; color: #F4EFE6; padding: 14px 28px; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background 0.2s; } .ds-btn-primary .ds-arrow { transition: transform 0.2s; } .ds-btn-primary:hover { background: #4A6B52; } .ds-btn-primary:hover .ds-arrow { transform: translateX(4px); } .ds-btn-primary:focus-visible { outline: 2px solid #0B3B2E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Paper-on-green button used only inside the Forest Ink booking block.",
+      "html": "<div class=\"ds-green\"><a class=\"ds-btn-inverse\" href=\"#\">Escribir por WhatsApp →</a></div>",
+      "css": ".ds-green { background: #0B3B2E; padding: 32px; } .ds-btn-inverse { display: inline-flex; align-items: center; gap: 10px; background: #F4EFE6; color: #0B3B2E; padding: 16px 36px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background 0.2s, color 0.2s; } .ds-btn-inverse:hover { background: #EBE4D5; } .ds-btn-inverse:focus-visible { outline: 2px solid #F4EFE6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky 72px paper bar with serif wordmark and one booking button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">berlines<span class=\"ds-dot\">.</span>es</a><a class=\"ds-nav-btn\" href=\"#\">Reservar</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 48px; background: #F4EFE6; border-bottom: 1px solid #D9D0BE; } .ds-brand { font-family: Fraunces, serif; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; color: #1A1A1A; text-decoration: none; } .ds-dot { color: #0B3B2E; } .ds-nav-btn { background: #0B3B2E; color: #F4EFE6; padding: 11px 22px; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; } .ds-nav-btn:hover { background: #4A6B52; } .ds-nav-btn:focus-visible { outline: 2px solid #0B3B2E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Fact Ledger",
+      "kind": "custom",
+      "refersTo": "fact-ledger",
+      "description": "Ruled row of duration / schedule / price under each featured tour.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-meta\"><span class=\"ds-k\">Duración</span><span class=\"ds-v\">3h 30min</span></div><div class=\"ds-meta\"><span class=\"ds-k\">Horario</span><span class=\"ds-v\">15h</span></div><div class=\"ds-meta\"><span class=\"ds-k\">Precio</span><span class=\"ds-v\">20€ <small>18€ código</small></span></div></div>",
+      "css": ".ds-ledger { display: flex; gap: 32px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid #D9D0BE; border-bottom: 1px solid #D9D0BE; background: #F4EFE6; } .ds-meta { display: flex; flex-direction: column; gap: 4px; } .ds-k { font-family: Inter, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #696559; } .ds-v { font-family: Fraunces, serif; font-size: 20px; font-weight: 600; color: #1A1A1A; } .ds-v small { font-family: Inter, sans-serif; font-size: 12px; font-weight: 400; color: #696559; }"
+    },
+    {
+      "name": "Catalog Card",
+      "kind": "card",
+      "refersTo": "tour-card",
+      "description": "Flat square card in the hairline-gap catalog grid; the whole card is a WhatsApp booking link with a Reservar cue in the price row.",
+      "html": "<div class=\"ds-grid\"><a class=\"ds-card\" href=\"#\"><div class=\"ds-type\">Premium · Diario</div><h3 class=\"ds-title\">Sachsenhausen</h3><p class=\"ds-sched\">5h 30min · incluye tren desde Berlín</p><div class=\"ds-price\"><span>30€ <small>27€ con código</small></span><span class=\"ds-book\">Reservar <span class=\"ds-arrow\">→</span></span></div></a></div>",
+      "css": ".ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: #D9D0BE; border: 1px solid #D9D0BE; } .ds-card { color: inherit; text-decoration: none; background: #F4EFE6; padding: 32px 28px; display: flex; flex-direction: column; transition: background 0.2s; } .ds-card:hover { background: #EBE4D5; } .ds-type { font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #0B3B2E; margin-bottom: 14px; } .ds-title { font-family: Fraunces, serif; font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.3px; color: #1A1A1A; margin: 0 0 12px; } .ds-sched { font-family: Inter, sans-serif; font-size: 13px; color: #696559; line-height: 1.5; margin: 0 0 20px; } .ds-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-top: auto; padding-top: 18px; border-top: 1px solid #D9D0BE; font-family: Fraunces, serif; font-size: 22px; font-weight: 600; color: #1A1A1A; } .ds-price small { font-family: Inter, sans-serif; font-size: 12px; font-weight: 400; color: #696559; margin-left: 4px; } .ds-card:focus-visible { outline: 2px solid #0B3B2E; outline-offset: -2px; background: #EBE4D5; } .ds-book { flex-shrink: 0; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #0B3B2E; } .ds-arrow { display: inline-block; transition: transform 0.2s; } .ds-card:hover .ds-arrow, .ds-card:focus-visible .ds-arrow { transform: translateX(4px); }"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "chip",
+      "refersTo": "label",
+      "description": "Tiny uppercase tracked Forest Ink label above headings.",
+      "html": "<span class=\"ds-eyebrow\">Free tour · Todos los días</span>",
+      "css": ".ds-eyebrow { font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #0B3B2E; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Guide's Field Notebook",
+    "overview": "The site reads like the personal notebook of a local guide. It uses warm cream paper, near-black ink, a single forest-green pen and thin ruled lines. Information is written down, not advertised: the tour name in a confident serif, the logistics (duration, schedule, price) set out as a small ruled ledger beneath it, and one clear way to get in touch. Nothing floats, glows or rounds off. The page sits flat like paper, and hierarchy comes from type size, weight and ruled lines.\n\nDensity is generous. Sections breathe at 120px or more, featured tours each get a full viewport, and the secondary catalog becomes a tight hairline grid, like a list at the back of the notebook. Tour photography supplies the colour and life. The interface stays quiet so the photos and the facts carry the page.\n\nThe look must never slide toward a generic tour-agency site (stock-photo heroes, shouting orange \"Book now!\" buttons, star-rating clutter) or toward touristy Berlin kitsch (Ampelmännchen, bears or flags used as decoration).",
+    "keyCharacteristics": [
+      "Cream paper ground, near-black ink, one green accent",
+      "Fraunces serif for anything you'd write by hand: names, headings, prices",
+      "Inter in small, wide-tracked uppercase for labels and buttons",
+      "Square corners, no shadows, 1px hairline rules for structure",
+      "Full-bleed tour photography alongside text (a split-screen layout)"
+    ],
+    "rules": [
+      {
+        "name": "The One Pen Rule",
+        "body": "Forest Ink is the only chromatic colour in the interface. Colour beyond it comes from photography, never from new UI hues. (A `--wa` WhatsApp green is declared in the CSS but deliberately unused. Keep it that way.)",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Room Rule",
+        "body": "Forest Ink fills a whole section only once per page: the closing booking block. Anywhere else it stays at button or label scale.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif-for-Facts Rule",
+        "body": "Anything a traveller needs to note down (tour name, duration, time, price) is set in Fraunces. Inter handles labels, explanations and actions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whisper Label Rule",
+        "body": "Labels are tiny, uppercase and widely tracked (≥1.5px). They never grow into headings and never appear in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Surfaces never lift. Hover changes the paper tone (to Paper Shade) or the ink tone (to Forest Ink, Soft), never elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Forest Ink as the single interface accent and let tour photography supply all other colour.",
+      "Do set tour names, logistics and prices in Fraunces, and labels and buttons in uppercase tracked Inter.",
+      "Do draw structure with 1px Hairline rules and tonal shifts between Notebook Paper and Paper Shade.",
+      "Do keep corners square and surfaces flat.",
+      "Do give every featured tour a real photo of that tour, at full bleed.",
+      "Do end every page with one clear WhatsApp booking action."
+    ],
+    "donts": [
+      "Don't make it look like a generic tour agency: no stock-photo heroes, no bright orange or red \"Book now!\" buttons, no star-rating or badge clutter.",
+      "Don't use touristy Berlin kitsch (Ampelmännchen, bears, flags, the TV tower as an icon) as decoration.",
+      "Don't add drop shadows, glows or elevation on hover.",
+      "Don't introduce a second accent hue, including WhatsApp green on buttons.",
+      "Don't centre the hero intro. Only the booking block and footer are centred."
+    ]
+  }
+}
