@@ -4,44 +4,13 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "overused-font",
-        "value": "fraunces",
-        "createdAt": "2026-11-03T20:40:21.729Z",
-        "reason": "User confirmed 2026-11-03 as an intentional berlines.es brand choice (see DESIGN.md): Fraunces is the display face"
-      },
-      {
-        "rule": "overused-font",
-        "value": "inter",
-        "createdAt": "2026-11-03T20:40:21.763Z",
-        "reason": "User confirmed 2026-11-03 as an intentional berlines.es brand choice (see DESIGN.md): Inter is the body/label face"
-      },
-      {
-        "rule": "italic-serif-display",
+        "rule": "cramped-padding",
         "value": "*",
         "files": [
           "index.html"
         ],
-        "createdAt": "2026-11-03T20:40:21.794Z",
-        "reason": "User confirmed 2026-11-03 as an intentional berlines.es brand choice (see DESIGN.md): italic Fraunces accent in hero headline"
-      },
-      {
-        "rule": "wide-tracking",
-        "value": "*",
-        "files": [
-          "index.html"
-        ],
-        "createdAt": "2026-11-03T20:40:21.823Z",
-        "reason": "User confirmed 2026-11-03 as an intentional berlines.es brand choice (see DESIGN.md): tracked footer copyright"
-      },
-      {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "impressum.html",
-          "index.html"
-        ],
-        "createdAt": "2026-11-03T20:40:21.851Z",
-        "reason": "User confirmed 2026-11-03 as an intentional berlines.es brand choice (see DESIGN.md): Notebook Paper ground"
+        "createdAt": "2026-12-03T20:17:08.490Z",
+        "reason": "Claude, 2026-12-03: hero photo is intentionally full-bleed under the nav (direction C chosen by user); not a padding defect"
       }
     ]
   }

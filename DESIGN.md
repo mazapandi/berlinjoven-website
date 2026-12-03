@@ -1,223 +1,278 @@
 ---
 name: berlines.es
-description: Tours de Berlín en español, hechos por un guía local.
+description: Primero te conozco. Luego te enseño mi Berlín.
 colors:
-  forest-ink: "#0B3B2E"
-  forest-ink-soft: "#4A6B52"
-  notebook-paper: "#F4EFE6"
-  paper-shade: "#EBE4D5"
-  hairline: "#D9D0BE"
-  ink: "#1A1A1A"
-  ink-soft: "#4A4A42"
-  pencil: "#696559"
+  night: "#1B2340"
+  night-2: "#2B3560"
+  dusk: "#F2A257"
+  dusk-soft: "#F8D2AC"
+  reed: "#6B9A4B"
+  reed-dark: "#3F6B2C"
+  swan: "#F3F5F4"
+  white: "#FFFFFF"
+  mist: "#C9D3D8"
+  ink: "#141829"
+  ink-2: "#454C68"
+  line: "#DCE2E4"
 typography:
   display:
-    fontFamily: "Fraunces, serif"
-    fontSize: "92px"
-    fontWeight: 700
-    lineHeight: 0.98
-    letterSpacing: "-3px"
-  headline:
-    fontFamily: "Fraunces, serif"
-    fontSize: "64px"
-    fontWeight: 700
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(40px, 4.6vw, 64px)"
+    fontWeight: 800
     lineHeight: 1
-    letterSpacing: "-1.5px"
-  headline-sm:
-    fontFamily: "Fraunces, serif"
-    fontSize: "48px"
-    fontWeight: 700
-    letterSpacing: "-1px"
+    letterSpacing: "-0.035em"
+  display-mobile:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(34px, 9.4vw, 52px)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  closing:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(44px, 5.6vw, 80px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(36px, 4.2vw, 56px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Fraunces, serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(32px, 3.4vw, 46px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  title-sm:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "24px"
-    fontWeight: 600
+    fontWeight: 800
     lineHeight: 1.15
-    letterSpacing: "-0.3px"
-  figure:
-    fontFamily: "Fraunces, serif"
-    fontSize: "20px"
-    fontWeight: 600
+    letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "20px"
-    fontWeight: 300
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 400
     lineHeight: 1.55
   body:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "17px"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "18px"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.55
   label:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "11px"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "16px"
     fontWeight: 600
-    letterSpacing: "3px"
+    lineHeight: 1.4
   button:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "13px"
-    fontWeight: 600
-    letterSpacing: "1.5px"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 800
+  hand:
+    fontFamily: "Kalam, cursive"
+    fontSize: "22px"
+    fontWeight: 700
+    lineHeight: 1.25
 rounded:
-  none: "0px"
+  focus: "4px"
+  sm: "10px"
+  md: "12px"
+  lg: "22px"
+  pill: "999px"
+  round: "50%"
 spacing:
-  gutter-mobile: "20px"
-  gutter-desktop: "48px"
-  card: "32px 28px"
-  section-mobile: "80px"
-  section: "120px"
-  section-lg: "140px"
+  gutter-mobile: "16px"
+  gutter: "32px"
+  section-mobile: "72px"
+  section: "112px"
+  container: "1180px"
+  container-read: "820px"
 components:
   button-primary:
-    backgroundColor: "{colors.forest-ink}"
-    textColor: "{colors.notebook-paper}"
+    backgroundColor: "{colors.dusk}"
+    textColor: "{colors.ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.none}"
-    padding: "14px 28px"
+    rounded: "{rounded.md}"
+    padding: "14px 20px"
   button-primary-hover:
-    backgroundColor: "{colors.forest-ink-soft}"
-  button-inverse:
-    backgroundColor: "{colors.notebook-paper}"
-    textColor: "{colors.forest-ink}"
-    rounded: "{rounded.none}"
-    padding: "16px 36px"
-  button-inverse-hover:
-    backgroundColor: "{colors.paper-shade}"
+    backgroundColor: "{colors.dusk-soft}"
+  button-night:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.swan}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: "14px 20px"
+  button-night-hover:
+    backgroundColor: "{colors.night-2}"
+  button-line:
+    textColor: "{colors.dusk}"
+    rounded: "{rounded.md}"
+    padding: "9px 16px"
+  chip:
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "6px 14px"
+  chip-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.swan}"
+  fact:
+    backgroundColor: "{colors.swan}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "8px 12px"
+  quiz-card:
+    backgroundColor: "{colors.swan}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "22px"
   nav:
-    backgroundColor: "{colors.notebook-paper}"
-    height: "72px"
-  tour-card:
-    backgroundColor: "{colors.notebook-paper}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.card}"
-  tour-card-hover:
-    backgroundColor: "{colors.paper-shade}"
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.swan}"
+    height: "64px"
 ---
 
 # Design System: berlines.es
 
 ## Overview
 
-**Creative North Star: "The Guide's Field Notebook"**
+**Creative North Star: "Atardecer en el canal"**
 
-The site reads like the personal notebook of a local guide. It uses warm cream paper, near-black ink, a single forest-green pen and thin ruled lines. Information is written down, not advertised: the tour name in a confident serif, the logistics (duration, schedule, price) set out as a small ruled ledger beneath it, and one clear way to get in touch. Nothing floats, glows or rounds off. The page sits flat like paper, and hierarchy comes from type size, weight and ruled lines.
+The light of a Berlin canal at dusk, seen from a kayak: deep blue water and sky, a band of warm orange where the sun goes down, the white of the swans and the green of the reeds along the bank. The page opens on that hour and keeps its palette throughout. Night blue is the frame (nav, hero, the "Soy Carlos" block, footer), swan white is the daytime ground where tours and logistics are read, and dusk orange marks the path and the actions.
 
-Density is generous. Sections breathe at 120px or more, featured tours each get a full viewport, and the secondary catalog becomes a tight hairline grid, like a list at the back of the notebook. Tour photography supplies the colour and life. The interface stays quiet so the photos and the facts carry the page.
+The system's own move is **the hand-drawn route**: a dotted line in dusk orange with numbered stops and the stop names in Carlos's handwriting. It appears in the hero, in the three steps of the custom route and in the favicon. It is how the brand says "I've drawn this for you". Handwriting (Kalam) is only ever Carlos's voice: stop names and short notes beside a tour. Everything else is set in Hanken Grotesk, warm and clear, heavy for headlines.
 
-The look must never slide toward a generic tour-agency site (stock-photo heroes, shouting orange "Book now!" buttons, star-rating clutter) or toward touristy Berlin kitsch (Ampelmännchen, bears or flags used as decoration).
+Density is medium: generous sections (112px), but the catalog is a tight list you can scan on a phone. Carlos's real photography supplies most of the colour; the interface stays in three tones plus orange.
 
 **Key Characteristics:**
-- Cream paper ground, near-black ink, one green accent
-- Fraunces serif for anything you'd write by hand: names, headings, prices
-- Inter in small, wide-tracked uppercase for labels and buttons
-- Square corners, no shadows, 1px hairline rules for structure
-- Full-bleed tour photography alongside text (a split-screen layout)
+- Night blue as the frame, swan white for reading, dusk orange for the path and actions
+- A dotted hand-drawn route with numbered stops as the signature
+- Hanken Grotesk 800 for headlines, Kalam only for Carlos's notes
+- Soft rounded corners (10–22px), pill-shaped chips, no hard edges
+- Real documentary photos, never stock or AI imagery
 
 ## Colors
 
-Warm, low-saturation paper tones with a single deep green that does all the pointing.
+Three tones from the canal at dusk, one warm accent, and a reed green held in reserve.
 
 ### Primary
-- **Forest Ink** (`forest-ink`): The guide's pen. Used for primary buttons, eyebrow and tag labels, the italic accent in the hero headline, the dot in the "berlines.es" wordmark, and as the full background of the booking (contact) section. It is the only colour that means "act here".
-- **Forest Ink, Soft** (`forest-ink-soft`): Hover state for Forest Ink buttons only. It is never used at rest.
+- **Dusk** (`dusk`): The orange band of the sunset. The hand-drawn route, the numbered stops, the main button (with Ink text), the closing booking block and the `.es` in the wordmark. Never used as text on swan or white: it doesn't have the contrast.
+- **Dusk, Soft** (`dusk-soft`): Hover for dusk buttons, and the background of notices (the Impressum's provisional notice).
+
+### Secondary
+- **Reed** / **Reed, Dark** (`reed`, `reed-dark`): The green of the reeds. Reed Dark is the colour of handwritten notes on light ground. Reed is held in reserve for illustration and video.
 
 ### Neutral
-- **Notebook Paper** (`notebook-paper`): The page ground, nav background and card surface. Also the text colour on Forest Ink.
-- **Paper Shade** (`paper-shade`): A slightly darker page. Used as the background of the "Más tours" band, as photo placeholders, and for card and inverse-button hover.
-- **Hairline** (`hairline`): Every rule and border: nav bottom, section dividers, the ledger rows above and below tour facts, and the 1px gaps between catalog cards.
-- **Ink** (`ink`): Headlines, wordmark, tour titles and prices.
-- **Ink, Soft** (`ink-soft`): Body copy and lead paragraphs.
-- **Pencil** (`pencil`): Secondary info: fact-label keys, schedules, small price notes, footer links and copyright. Darkened from #8A8578 so it passes WCAG AA on both papers (5.1:1 on Notebook Paper, 4.6:1 on Paper Shade). Don't lighten it.
+- **Night** (`night`): The frame. Nav, hero, "Soy Carlos", footer, and secondary buttons on light ground. The browser's `theme-color`.
+- **Night, Lighter** (`night-2`): Hover for night buttons, borders on Night, the scrollbar.
+- **Swan** (`swan`): The page ground and the ground of the questionnaire card. Text on Night.
+- **White** (`white`): Raised surfaces on Swan: the featured tours section and the Impressum data tables.
+- **Mist** (`mist`): Secondary text on Night (leads, the neighbourhood list, the footer).
+- **Ink** (`ink`): Headlines and body text on light ground, and text on Dusk.
+- **Ink, Soft** (`ink-2`): Secondary text on light ground (descriptions, schedules, notes under prices). 8:1 on Swan.
+- **Line** (`line`): Dividers between tours and between catalog rows.
 
 ### Named Rules
-**The One Pen Rule.** Forest Ink is the only chromatic colour in the interface. Colour beyond it comes from photography, never from new UI hues. (A `--wa` WhatsApp green is declared in the CSS but deliberately unused. Keep it that way.)
+**The One Dusk Rule.** Dusk orange means "this is the path" or "act here". It fills a whole section only once per page (the closing booking block). Anywhere else it is a line, a dot or a button.
 
-**The Green Room Rule.** Forest Ink fills a whole section only once per page: the closing booking block. Anywhere else it stays at button or label scale.
+**The Text Never in Dusk Rule.** On light ground, Dusk is never used as text. On Night it may be (the wordmark, the steps' numbers).
 
 ## Typography
 
-**Display Font:** Fraunces (with serif fallback), weights 600–800
-**Body Font:** Inter (with sans-serif fallback), weights 300–600
+**Display Font:** Hanken Grotesk (fallback system-ui, sans-serif), 400 / 600 / 800
+**Handwriting:** Kalam 700
 
-**Character:** Fraunces is the handwriting: soft-edged and literary, with an italic that adds warmth to a single word in the hero line. Inter is the printed form: small, uppercase and widely tracked for labels, light and roomy for prose.
+**Character:** Hanken Grotesk is warm and clear, a sans with a human touch that works heavy and tight for headlines and holds up at 16px on a phone. Kalam is Carlos's marker: it only appears where he is "writing by hand".
 
 ### Hierarchy
-- **Display** (Fraunces 700, 92px → 54px on mobile, line-height 0.98, -3px): The hero headline only. One word or phrase may be set in Fraunces italic 600 in Forest Ink.
-- **Headline** (Fraunces 700, 64px → 44px under 900px, line-height 1.0, -1.5px): Featured tour names. The booking section uses a 72px → 48px variant.
-- **Headline, Small** (Fraunces 700, 48px → 36px, -1px): Section headers such as "Resto del catálogo".
-- **Title** (Fraunces 600, 24px, line-height 1.15): Catalog card tour names.
-- **Figure** (Fraunces 600, 20–22px): The values in fact rows and prices. Logistics are set in the serif so they read as hand-noted facts, with small Inter 12px Pencil annotations alongside.
-- **Lead** (Inter 300, 20px → 17px, line-height 1.55, max ~580px): Hero and booking intro paragraphs.
-- **Body** (Inter 400, 17px, line-height 1.7, max ~440px): Tour descriptions.
-- **Label** (Inter 600, 11px minimum, 2–3px tracking, uppercase, Forest Ink): Eyebrows, tour-type tags and fact keys (keys use Pencil). Never below 11px.
+- **Display** (800, clamp(40px, 4.6vw, 64px), line-height 1, -0.035em): The hero headline only, kept to three lines so the questionnaire fits beside it. On mobile, clamp(34px, 9.4vw, 52px) at full width.
+- **Headline** (800, clamp(36px, 4.2vw, 56px), 1.02, -0.03em): Section headings ("Mis tours", "Más tours"). The closing "¿Nos vemos en Berlín?" uses the larger Closing scale, clamp(44px, 5.6vw, 80px).
+- **Title** (800, clamp(32px, 3.4vw, 46px), 1.02): The names of the featured tours.
+- **Title, Small** (800, 24px, 1.15): Catalog rows, the custom route steps, Impressum headings.
+- **Lead** (400, 21px → 18px on mobile, 1.55, max ~34ch): The paragraph under the hero.
+- **Body** (400, 18px, 1.55, max ~46ch in narrow columns, 68ch in the Impressum): Descriptions.
+- **Label** (600, 16px, sentence case): Facts, chips, schedules. Never uppercase or letter-spaced.
+- **Hand** (Kalam 700, 22px, rotated -1.2°): Route stops and notes. At most one short sentence.
 
 ### Named Rules
-**The Serif-for-Facts Rule.** Anything a traveller needs to note down (tour name, duration, time, price) is set in Fraunces. Inter handles labels, explanations and actions.
+**The Visitor Speaks in Hanken Rule.** The WhatsApp message preview is the visitor's voice, so it's set in Hanken, never in Kalam.
 
-**The Whisper Label Rule.** Labels are tiny, uppercase and widely tracked (≥1.5px). They never grow into headings and never appear in sentence case.
+**The Handwriting Is Carlos Rule.** Kalam only for words Carlos would write by hand on a map. Never for headings, buttons, prices or anything you have to read to book.
+
+**The No-Eyebrow Rule.** No small uppercase labels above headings. What used to be an eyebrow ("Free tour · Todos los días") goes in the facts row, as information.
 
 ## Layout
 
-- **Container:** Content is capped at 1100px and centred, with side gutters of 48px on desktop and 20–24px on mobile.
-- **Hero intro:** Left-aligned, never centred. Padding is 120px above and 80px below.
-- **Featured tours (signature):** Two equal columns at a minimum of 100vh. The photo column is sticky under the 72px nav while the text column scrolls, and sections alternate photo-left and photo-right (`reverse`). Under 900px the layout stacks to one column with the photo first at 60vh, and text padding drops to 60px/32px.
-- **Catalog:** An auto-fill grid with columns of at least 300px. Cards are separated by 1px Hairline gaps (the grid background shows through), framed by a 1px Hairline border.
-- **Section rhythm:** Vertical padding is 120px for standard sections and 140px for the booking block, dropping to 80–90px under 600px. Each section is separated by a 1px Hairline top border.
-- **Breakpoints:** 900px (split layouts stack) and 600px (type and padding step down).
+- **Container:** 1180px centred, with 32px gutters (16px under 900px). Reading pages (the Impressum) use 820px.
+- **Hero:** Night blue over the dusk canoe photo, with a gradient from Night (left) to translucent Night (right). Two columns: on the left the headline, lead, the route strip and a small avatar of Carlos with his name; on the right the questionnaire card, so the WhatsApp button is visible on a 1366×768 laptop without scrolling. Height `100svh - 64px`. Under 900px, a `<picture>` swaps in a portrait photo of Carlos in his canoe (38svh, fading into Night), then the headline, route strip, avatar and questionnaire stack in one column.
+- **Mobile WhatsApp bar:** under 900px, a Dusk button fixed 12px from the bottom edge slides in once the questionnaire has scrolled out of view, and hides again over the closing block. It carries the same pre-filled message as the questionnaire.
+- **Custom route steps:** Three columns joined by a horizontal dotted line, with numbered circles. On mobile the line runs vertically down the left with the numbers on top of it.
+- **Featured tours:** Two columns (photo 4:3, text), alternating sides, separated by 2px Line rules, on a White ground. On mobile, one column with the photo first.
+- **Catalog:** A list, not a grid of cards. The Sachsenhausen and Nazism tours sit in their own group at the end ("Historia del nazismo y el Holocausto"), with one line of context. Each row has a 96px thumbnail, the name with its schedule, and the price with "Reservar" aligned right. On mobile the thumbnail is 72px and the price drops under the text.
+- **Rhythm:** Sections 112px (72px on mobile). More space above a heading than below it.
+- **Breakpoints:** 900px (layouts stack), 700px (the Impressum tables stack).
 
 ## Elevation & Depth
 
-The system is completely flat. There are no box-shadows anywhere. Depth comes from tone (Notebook Paper against Paper Shade against Forest Ink) and from 1px Hairline rules. The only overlay is a faint diagonal Forest Ink wash (0–15% opacity) on the bottom-right corner of tour photos, which ties the photography to the palette.
+Flat. There are no shadows. Depth comes from the shift between Night, Swan and White, and from the photo under the hero's gradient. A White surface on Swan is the only "raise".
 
 ### Named Rules
-**The Flat Page Rule.** Surfaces never lift. Hover changes the paper tone (to Paper Shade) or the ink tone (to Forest Ink, Soft), never elevation.
+**The Canal Is Flat Rule.** Nothing floats. Hover changes the tone (Dusk to Dusk Soft, Night to Night Lighter, a catalog row to White) or nudges the arrow 4px, never elevation.
 
 ## Shapes
 
-All corners are square (0px). Buttons, cards, photo panels and the booking block are rectangles cut from the page. Structure is drawn with 1px Hairline lines rather than with boxes: ruled rows above and below the tour facts, a rule above each catalog price, and rules between sections. A thin 40px line after the "Tours ↓" scroll cue is the one decorative line.
+Soft corners, like a printed and trimmed map: 10px on facts, 12px on buttons and thumbnails, 22px on large photos, the questionnaire card and notices. Chips are pills (999px). Stops and step numbers are circles. The route is a dotted line with round caps (`stroke-dasharray: 1 14`, round linecap) or a 4px `dotted` border when it's CSS. Dividers are 2px solid Line.
 
 ## Components
 
 ### Buttons
-Small and printed, like a stamp. Never loud.
-- **Shape:** Square corners (0px). Inline-flex, with a 10px gap before a trailing arrow (→).
-- **Primary:** Forest Ink background with Notebook Paper text, using the uppercase button label (Inter 600 13px, 1.5px tracking). Padding is 14px 28px in tour sections and 11px 22px in the nav.
-- **Hover:** The background shifts to Forest Ink, Soft over 0.2s, and the trailing arrow moves 4px right (`transform 0.2s`).
-- **Inverse:** On the Forest Ink booking block, the button flips to a Notebook Paper background with Forest Ink text (Inter 600 14px, 2px tracking, 16px 36px), and hovers to Paper Shade.
-- **Focus:** No focus-visible style is defined yet. This is a known gap: add a Forest Ink outline that is visible on both cream and green.
+Clear and warm, with a drawn arrow that moves forward on hover.
+- **Shape:** 12px corners, 14px 20px padding, Hanken 800 17px, a trailing SVG arrow (18px, stroke 2.5).
+- **Primary (Dusk):** Dusk background, Ink text. Only for the most important action in a view (the hero questionnaire). Hover: Dusk Soft.
+- **Night:** Night background, Swan text. "Reservar por WhatsApp" on tours and in the closing block. Hover: Night Lighter.
+- **Line:** A 2px Dusk border with Dusk text, on Night (WhatsApp in the nav). Hover: fills with Dusk.
+- **Focus:** A 3px outline, 3px offset. Night by default (on Swan, White and Dusk); Dusk inside the nav, the hero copy, "Soy Carlos", the footer and the mobile bar.
 
-### Fact Ledger (signature)
-A row of duration, schedule and price under each featured tour, set between two 1px Hairline rules with 20px vertical padding and 32px gaps between items. Each item has a Pencil uppercase key (11px, 2px tracking) above a Fraunces 600 20px value, with an optional small Inter Pencil annotation.
+### Chips (questionnaire)
+- **Style:** A pill with a 2px Ink border, 16px semibold text, 9px 14px padding (about 44px tall). They're native checkboxes (interests) and radios (group size, month) under the label.
+- **Selected:** Ink background, Swan text. Hover: Line background. Clicking a selected radio clears it.
+- **Months:** the six coming months, generated by script; the fieldset stays hidden without JavaScript.
 
-### Cards / Containers (Catalog cards)
-- **Corner Style:** Square (0px).
-- **Background:** Notebook Paper, hovering to Paper Shade.
-- **Shadow Strategy:** None (see Elevation & Depth).
-- **Border:** None of their own. They are separated by the grid's 1px Hairline gaps.
-- **Internal Padding:** 32px 28px. From top to bottom: a Forest Ink type label (11px), then the Fraunces title, then a Pencil 13px schedule line, then the price row pinned to the bottom above a Hairline rule.
-- **Booking:** The whole card is a WhatsApp link with a pre-filled message naming the tour. The price row ends in a Forest Ink uppercase "Reservar →" (Inter 600 12px), and the arrow moves 4px right on hover and focus. On keyboard focus the card shows a 2px Forest Ink outline inset inside its edges. The price row wraps when it runs out of room.
+### Facts
+Swan pills with 10px corners and 16px semibold text, tabular numerals. One per fact: type, days, duration, times, price. A code price goes in a `small` in Ink Soft.
+
+### Catalog row
+A whole row is a WhatsApp link. Thumbnail, name (Title Small), schedule (Ink Soft 16px), price (800, 24px) with the code price underneath, and "Reservar →" in Night. Hover: White background and the arrow moves forward. **Sober variant** for the memorial tours: their own group, factual titles ("Memorial y Museo de Sachsenhausen", "Berlín durante el nazismo"), no "Premium" label, thumbnail in greyscale or a plain Line tile, no handwritten notes and no Dusk.
 
 ### Navigation
-- A sticky top bar, 72px tall, on Notebook Paper with a 1px Hairline bottom border.
-- The "berlines.es" wordmark is set in Fraunces 700 24px with the dot in Forest Ink, and a single primary "Reservar" button sits at the right.
-- On mobile the side padding drops to 20px. There is no hamburger on the landing page.
+A sticky 64px bar in Night. The `berlines.es` wordmark (Hanken 800 24px, `.es` in Dusk), links to "Tours" and "Quién soy" (hidden on mobile), and the WhatsApp Line button.
 
-### Footer
-Centred on Notebook Paper with a Hairline top border. It contains the wordmark repeated at 22px, uppercase Pencil links (12px, 1.5px tracking) that hover to Ink, and an 11px copyright with a legal line.
+### Hand-drawn route (signature)
+A wavy SVG path with a 5px Dusk stroke, `dasharray 1 13` and round caps, with four stops: a 28px Dusk circle with the number in Ink (Hanken 800 14px) and the place name in Kalam 22px Swan, set on Night (never over a busy part of a photo). In the hero it's a strip under the lead, max 520px wide, on both desktop and mobile. It draws itself from left to right with `clip-path` (2.2s, ease-out `cubic-bezier(.16,1,.3,1)`), and the stops fade in one after another. With `prefers-reduced-motion` it shows up already drawn. In 9:16 video, the same line draws itself over the footage from stop to stop.
+
+### Questionnaire card
+A Swan card with 22px corners: a Title Small heading ("Cuéntame qué buscas"), three fieldsets of chips (interests, group size, month), a live **message preview** (White bubble, 2px Line border, corners 22px with a 4px bottom-left tail, Hanken 16px) that shows exactly what will be sent, a full-width Dusk button "Enviar por WhatsApp" and a note in Ink Soft saying the message can be edited and Carlos replies within 24 hours. Language works for Spain and Latin America ("¿Qué te gustaría ver?", "¿Cuántas personas vienen?").
+
+### Avatar
+A 52px circle of Carlos's face with a 2px Dusk ring, next to his name and "Guía en Berlín desde hace 8 años". It puts a real face in the first screen.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Forest Ink as the single interface accent and let tour photography supply all other colour.
-- **Do** set tour names, logistics and prices in Fraunces, and labels and buttons in uppercase tracked Inter.
-- **Do** draw structure with 1px Hairline rules and tonal shifts between Notebook Paper and Paper Shade.
-- **Do** keep corners square and surfaces flat.
-- **Do** give every featured tour a real photo of that tour, at full bleed.
-- **Do** end every page with one clear WhatsApp booking action.
+- **Do** open every page in Night and keep Swan for reading the tours and the logistics.
+- **Do** use the dotted route with numbered stops whenever there's a sequence (route stops, the steps of the custom route).
+- **Do** write Kalam notes only with real facts or Carlos's own words, one short line.
+- **Do** theme the browser's own surfaces: `::selection` in Dusk, the caret in Dusk, the scrollbar in Night Lighter, focus outlines.
+- **Do** use only Carlos's documentary photos, with honest `alt` text.
+- **Do** show Carlos's face in the first screen.
 
 ### Don't:
-- **Don't** make it look like a generic tour agency: no stock-photo heroes, no bright orange or red "Book now!" buttons, no star-rating or badge clutter.
-- **Don't** use touristy Berlin kitsch (Ampelmännchen, bears, flags, the TV tower as an icon) as decoration.
-- **Don't** add drop shadows, glows or elevation on hover.
-- **Don't** introduce a second accent hue, including WhatsApp green on buttons.
-- **Don't** centre the hero intro. Only the booking block and footer are centred.
+- **Don't** use Dusk as text on Swan or White.
+- **Don't** put eyebrows (small uppercase labels) above headings.
+- **Don't** use orange, handwriting or Berlin clichés on the Sachsenhausen and Nazismo tours or anything related to the Holocaust.
+- **Don't** use the photo of Carlos at the Memorial to the Murdered Jews of Europe (`welcome.jpg`, `foto6.jpg`) as brand imagery.
+- **Don't** add shadows, glassmorphism or gradient text.
+- **Don't** turn the catalog into a grid of identical cards; it's a list.
