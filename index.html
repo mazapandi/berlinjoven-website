@@ -252,19 +252,41 @@ a { color: inherit; }
 .swipe-hint { display: inline-flex; align-items: center; gap: 6px; }
 .swipe-dots { display: inline-flex; align-items: center; gap: 5px; }
 .swipe-dot {
+  appearance: none; -webkit-appearance: none;
   width: 7px; height: 7px; border-radius: 50%;
   border: 1.5px solid currentColor; background: transparent;
-  padding: 0; cursor: pointer;
+  color: inherit; padding: 0; cursor: pointer;
 }
 .swipe-dot.active { background: currentColor; transform: scale(1.2); }
 .swipe-arrows { display: inline-flex; gap: 4px; }
 .swipe-arrow {
-  appearance: none; font: inherit; cursor: pointer;
+  appearance: none; -webkit-appearance: none; font: inherit; cursor: pointer;
   width: 26px; height: 24px;
   display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: currentColor;
   border: 1.5px solid currentColor; font-weight: 900; font-size: .85rem; line-height: 1;
 }
+
+/* Mobile side overlay arrows on the card rail (hidden on desktop) */
+.rail-wrap { position: relative; }
+.rail-arrow {
+  display: none;
+  appearance: none; -webkit-appearance: none;
+  position: absolute; top: 44%; transform: translateY(-50%); z-index: 6;
+  width: 34px; height: 50px; border-radius: 999px;
+  align-items: center; justify-content: center;
+  background: rgba(110, 110, 118, 0.38);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  font-family: var(--grot); font-size: 1.5rem; font-weight: 800; line-height: 1;
+  cursor: pointer;
+  transition: opacity .2s ease, background-color .15s ease;
+}
+.rail-arrow.prev { left: 6px; }
+.rail-arrow.next { right: 6px; }
+.rail-arrow.is-hidden { opacity: 0; pointer-events: none; }
+.rail-arrow:active { background: rgba(60, 60, 68, 0.62); }
 
 /* ── Compact Desktop Tour Grids (3+2 for Level 1, 3 across for 2 & 4, 2 centered for Level 3) ── */
 .grid {
@@ -441,23 +463,28 @@ a { color: inherit; }
   .cards-stage { padding: 0; }
   .swipe-bar { display: flex; margin: 0 14px 10px; }
 
-  /* Horizontal snap rail with next-card peek so swiping is unmistakable */
+  .rail-arrow { display: inline-flex; }
+
+  /* Centered horizontal snap rail: active card jumps cleanly into the middle */
   .grid, .grid.count-2, .grid.count-5 {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    gap: 12px;
-    padding: 0 14px 6px;
+    gap: 14px;
+    padding: 0 0 6px;
     scrollbar-width: none;
     max-width: none;
   }
   .grid::-webkit-scrollbar { display: none; }
   .card {
-    flex: 0 0 80vw;
-    max-width: 306px;
-    scroll-snap-align: start;
+    flex: 0 0 min(80vw, 310px);
+    max-width: 310px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
+  .card:first-child { margin-left: calc((100vw - min(80vw, 310px)) / 2); }
+  .card:last-child { margin-right: calc((100vw - min(80vw, 310px)) / 2); }
 
   .end-cta { grid-template-columns: 1fr; }
   .end-avatar { width: 78px; height: 78px; }
@@ -630,7 +657,7 @@ a { color: inherit; }
   }
 
   function wireMobileSwipe(grid, count) {
-    if (count < 2) return null;
+    if (count < 2) return { bar: null, prevRail: null, nextRail: null };
     var counter = el('span', { text: '1 / ' + count });
     var dots = [];
     var dotsWrap = el('div', { class: 'swipe-dots' });
@@ -638,7 +665,8 @@ a { color: inherit; }
     function scrollToIdx(idx) {
       var cards = grid.querySelectorAll('.card');
       if (!cards[idx]) return;
-      grid.scrollTo({ left: cards[idx].offsetLeft - 14, behavior: 'smooth' });
+      var target = cards[idx].offsetLeft - (grid.clientWidth - cards[idx].offsetWidth) / 2;
+      grid.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
     }
 
     for (var i = 0; i < count; i++) {
@@ -657,26 +685,44 @@ a { color: inherit; }
     var currentIdx = 0;
     var prevBtn = el('button', { type: 'button', class: 'swipe-arrow', 'aria-label': 'Anterior', text: '‹' });
     var nextBtn = el('button', { type: 'button', class: 'swipe-arrow', 'aria-label': 'Siguiente', text: '›' });
-    prevBtn.onclick = function () { scrollToIdx(Math.max(0, currentIdx - 1)); };
-    nextBtn.onclick = function () { scrollToIdx(Math.min(count - 1, currentIdx + 1)); };
+    var prevRail = el('button', { type: 'button', class: 'rail-arrow prev is-hidden', 'aria-label': 'Tour anterior', text: '‹' });
+    var nextRail = el('button', { type: 'button', class: 'rail-arrow next', 'aria-label': 'Siguiente tour', text: '›' });
+
+    function goPrev() { scrollToIdx(Math.max(0, currentIdx - 1)); }
+    function goNext() { scrollToIdx(Math.min(count - 1, currentIdx + 1)); }
+    prevBtn.onclick = goPrev;
+    nextBtn.onclick = goNext;
+    prevRail.onclick = goPrev;
+    nextRail.onclick = goNext;
+
+    function syncUI(idx) {
+      currentIdx = idx;
+      counter.textContent = (idx + 1) + ' / ' + count;
+      dots.forEach(function (dot, di) { dot.classList.toggle('active', di === idx); });
+      prevRail.classList.toggle('is-hidden', idx <= 0);
+      nextRail.classList.toggle('is-hidden', idx >= count - 1);
+    }
 
     grid.addEventListener('scroll', function () {
       var cards = grid.querySelectorAll('.card');
       if (!cards.length) return;
-      var step = cards[0].offsetWidth + 12;
-      var idx = Math.max(0, Math.min(count - 1, Math.round(grid.scrollLeft / step)));
-      if (idx !== currentIdx) {
-        currentIdx = idx;
-        counter.textContent = (idx + 1) + ' / ' + count;
-        dots.forEach(function (dot, di) { dot.classList.toggle('active', di === idx); });
+      var center = grid.scrollLeft + grid.clientWidth / 2;
+      var closest = 0;
+      var minDist = Infinity;
+      for (var c = 0; c < cards.length; c++) {
+        var cardCenter = cards[c].offsetLeft + cards[c].offsetWidth / 2;
+        var dist = Math.abs(cardCenter - center);
+        if (dist < minDist) { minDist = dist; closest = c; }
       }
+      if (closest !== currentIdx) syncUI(closest);
     }, { passive: true });
 
-    return el('div', { class: 'swipe-bar' }, [
+    var bar = el('div', { class: 'swipe-bar' }, [
       el('span', { class: 'swipe-hint' }, [el('span', { text: 'Desliza ← →' }), counter]),
       dotsWrap,
       el('div', { class: 'swipe-arrows' }, [prevBtn, nextBtn])
     ]);
+    return { bar: bar, prevRail: prevRail, nextRail: nextRail };
   }
 
   function levelButtonTheme(k) {
@@ -758,8 +804,9 @@ a { color: inherit; }
       if (list.length) {
         var gridCls = 'grid' + (list.length === 2 ? ' count-2' : (list.length === 5 ? ' count-5' : ''));
         var grid = el('div', { class: gridCls }, list.map(function (t) { return buildCard(t, isSober); }));
-        var swipeBar = wireMobileSwipe(grid, list.length);
-        sec.appendChild(el('div', { class: 'cards-stage' }, [swipeBar, grid]));
+        var swipe = wireMobileSwipe(grid, list.length);
+        var railWrap = el('div', { class: 'rail-wrap' }, [grid, swipe.prevRail, swipe.nextRail]);
+        sec.appendChild(el('div', { class: 'cards-stage' }, [swipe.bar, railWrap]));
       }
 
       root.appendChild(sec);
