@@ -193,24 +193,26 @@ button { font: inherit; }
   color: var(--lvl-muted, #5A6270);
 }
 
-/* Pastel Pixel-Art Scenic Strips */
+/* Pastel Pixel-Art Scenic Strips (full height visible: zero cropping of TV Tower or Brandenburg Gate) */
 .scene-stage {
   position: sticky; top: 66px; z-index: 1;
-  width: 100%; overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
 .scene-canvas {
-  display: block; width: 100%;
-  height: clamp(190px, 34vh, 330px);
-  object-fit: cover; object-position: center bottom;
+  display: block; width: 100%; height: auto;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -16px rgba(24, 29, 38, 0.22);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 .pipe-bridge {
-  width: 100%; overflow: hidden; background: #58526C;
+  width: 100%; overflow: hidden;
+  background: linear-gradient(180deg, #F8F7F4 0%, #F8F7F4 22%, #9F95AC 22%, #9F95AC 52%, #58526C 52%, #58526C 100%);
 }
 .pipe-bridge .scene-canvas {
-  height: clamp(64px, 9.5vw, 120px);
+  max-width: 1120px; margin: 0 auto;
+  height: clamp(64px, 9.5vw, 124px);
+  border-radius: 0; box-shadow: none;
   object-fit: fill;
 }
 
@@ -220,7 +222,7 @@ button { font: inherit; }
   max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
 .level.has-scene .cards-stage {
-  margin-top: clamp(-46px, -4vw, -20px);
+  margin-top: clamp(-40px, -3.5vw, -18px);
 }
 
 /* Desktop Grids */
@@ -522,7 +524,13 @@ button { font: inherit; }
   .nav-inner { height: 60px; }
 
   .level-head { padding: 28px 18px 16px; }
-  .level.has-scene .cards-stage { margin-top: -18px; padding: 0; }
+  .scene-stage { padding: 0; }
+  .scene-canvas {
+    border-radius: 0; box-shadow: none;
+    height: clamp(200px, 33vh, 260px);
+    object-fit: cover; object-position: center top;
+  }
+  .level.has-scene .cards-stage { margin-top: -16px; padding: 0; }
   .cards-stage { padding: 0; }
 
   .rail-arrow { display: inline-flex; }
