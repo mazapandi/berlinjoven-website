@@ -1,0 +1,50 @@
+[
+  {
+    "id": "alternativo",
+    "name": "Berlín Alternativo",
+    "subtitle": "Kreuzberg & Friedrichshain · street art, okupas y contracultura",
+    "color": "#DE6B96",
+    "tour": "Berlín Alternativo",
+    "tourAnchor": "alternativo",
+    "stops": [
+      { "name": "Kottbusser Tor (Kotti)", "note": "El pulso de Kreuzberg y los bloques de los años 70.", "lat": 52.4991, "lng": 13.4182 },
+      { "name": "Astronaut · Victor Ash", "note": "Uno de los murales más icónicos de Berlín en Oranienstraße.", "lat": 52.499735, "lng": 13.422986 },
+      { "name": "Mariannenplatz & Bethanien", "note": "Antiguo hospital ocupado que marcó la historia alternativa del barrio.", "lat": 52.5044, "lng": 13.4243 },
+      { "name": "Köpenicker Straße · Murales", "note": "Concentración brutal de arte urbano: Alaniz, Larvo, 1UP y Fanakapan.", "lat": 52.508882, "lng": 13.426051 },
+      { "name": "Oberbaumbrücke", "note": "El puente de ladrillo rojo que unía el Este y el Oeste sobre el Spree.", "lat": 52.5019, "lng": 13.4456 },
+      { "name": "RAW-Gelände", "note": "Antiguas cocheras ferroviarias convertidas en centro cultural, skate y street art.", "lat": 52.5074, "lng": 13.4543 }
+    ]
+  },
+  {
+    "id": "muro",
+    "name": "El Muro de Berlín",
+    "subtitle": "De la franja de la muerte a la East Side Gallery",
+    "color": "#C96857",
+    "tour": "El Muro de Berlín",
+    "tourAnchor": "muro",
+    "stops": [
+      { "name": "Memorial del Muro · Bernauer Straße", "note": "El único tramo conservado con toda la profundidad de la frontera.", "lat": 52.5351, "lng": 13.3903 },
+      { "name": "Nordbahnhof (Estación fantasma)", "note": "Cómo los trenes del Oeste cruzaban bajo Berlín Este sin detenerse.", "lat": 52.5318, "lng": 13.3879 },
+      { "name": "Tränenpalast (Palacio de las Lágrimas)", "note": "El pabellón de despedidas en el paso fronterizo de Friedrichstraße.", "lat": 52.5208, "lng": 13.3869 },
+      { "name": "Checkpoint Charlie", "note": "El paso fronterizo aliado más famoso de la Guerra Fría.", "lat": 52.5074, "lng": 13.3904 },
+      { "name": "Niederkirchnerstraße · Tramo original", "note": "200 metros de hormigón original intacto junto a la Topografía del Terror.", "lat": 52.5065, "lng": 13.3836 },
+      { "name": "East Side Gallery", "note": "1,3 km de Muro transformado en galería al aire libre junto al Spree.", "lat": 52.505, "lng": 13.4397 }
+    ]
+  },
+  {
+    "id": "prusiano",
+    "name": "Highlights Prusianos",
+    "subtitle": "El eje monumental de Prusia a pie por Mitte",
+    "color": "#4B6285",
+    "tour": "Free Tour",
+    "tourAnchor": "free-tour",
+    "stops": [
+      { "name": "Puerta de Brandeburgo", "note": "El arco neoclásico de 1791 que abre el gran eje real.", "lat": 52.5163, "lng": 13.3777 },
+      { "name": "Unter den Linden · Federico el Grande", "note": "El bulevar real presidido por la estatua ecuestre del rey ilustrado.", "lat": 52.5173, "lng": 13.3927 },
+      { "name": "Bebelplatz (Forum Fridericianum)", "note": "La Ópera Estatal, la Biblioteca Real y el diseño ilustrado de Prusia.", "lat": 52.5165, "lng": 13.3941 },
+      { "name": "Gendarmenmarkt", "note": "El Konzerthaus de Schinkel flanqueado por las dos catedrales gemelas.", "lat": 52.5137, "lng": 13.3927 },
+      { "name": "Neue Wache & Zeughaus", "note": "La joya neoclásica de Schinkel junto al antiguo arsenal barroco.", "lat": 52.5179, "lng": 13.3956 },
+      { "name": "Lustgarten & Altes Museum", "note": "El gran pórtico de columnas que inaugura la Isla de los Museos.", "lat": 52.5194, "lng": 13.3987 }
+    ]
+  }
+]

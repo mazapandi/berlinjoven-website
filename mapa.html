@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi mapa de Berlín · berlines.es</title>
+<meta name="description" content="El mapa personal de Carlos con los mejores rincones de Berlín: street art, bares, comida, naturaleza y arquitectura capa a capa.">
+<meta name="theme-color" content="#E8B8A4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='8' fill='%23E4AF9B'/%3E%3Crect y='8' width='32' height='8' fill='%23DE6B96'/%3E%3Crect y='16' width='32' height='8' fill='%233C3A47'/%3E%3Crect y='24' width='32' height='8' fill='%23171F23'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+<style>
+:root {
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --grot: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --hand: "Kalam", cursive;
+  --line: 2px;
+  --bg: #EFE7DE;
+  --card: #FAF6F0;
+  --dusk: #E8B8A4;
+  --ink: #24222D;
+  --mid: #5E5A68;
+  --amber: #E69A52;
+  --accent: #8F4232;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; height: 100dvh; }
+body {
+  font-family: var(--mono);
+  color: var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ── Top Header (matches index.html) ── */
+.bar {
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: stretch;
+  background: var(--dusk); color: var(--ink);
+  border-bottom: var(--line) solid var(--ink);
+  min-height: 52px; flex: 0 0 auto; z-index: 30;
+}
+.bar > * { display: flex; align-items: center; }
+.brand {
+  padding: 0 14px;
+  font-family: var(--grot); font-weight: 900; font-size: 1.1rem; letter-spacing: -.015em;
+  text-decoration: none; border-right: var(--line) solid var(--ink);
+}
+.brand span { color: var(--accent); }
+.nav-back {
+  padding: 0 12px; font-size: .76rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  text-decoration: none; border-right: var(--line) solid var(--ink);
+}
+.nav-back:hover { background: var(--ink); color: var(--card); }
+.bar-tag {
+  padding: 0 14px; font-size: .76rem; text-transform: uppercase; letter-spacing: .06em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bar-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px 5px 6px; margin: 6px 10px;
+  background: var(--amber); color: #171F23;
+  border: var(--line) solid #171F23; border-radius: 999px;
+  font-family: var(--grot); font-weight: 800; font-size: .82rem;
+  text-decoration: none; white-space: nowrap;
+}
+.bar-cta:hover { background: #F4B878; }
+.bar-cta img {
+  width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+  border: 1.5px solid #171F23;
+}
+.bar-cta .short { display: none; }
+
+/* ── Filter Bar (horizontally scrollable, mobile touch-friendly) ── */
+.filters-wrap {
+  position: relative; flex: 0 0 auto;
+  background: var(--card); border-bottom: var(--line) solid var(--ink);
+}
+.filters-wrap::after {
+  content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 28px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(250,246,240,0) 0%, var(--card) 100%);
+}
+.filters-bar {
+  display: flex; align-items: stretch;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding-right: 28px;
+}
+.filters-bar::-webkit-scrollbar { display: none; }
+
+.chip {
+  appearance: none; font: inherit; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: 0; border-right: 1px solid rgba(36,34,45,.32);
+  padding: 11px 13px; min-height: 44px;
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .05em;
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; flex: 0 0 auto;
+  transition: background-color .15s ease, color .15s ease, opacity .15s ease;
+}
+.chip:hover { background: var(--bg); }
+.chip .sw { width: 11px; height: 11px; border: 1.5px solid var(--ink); flex-shrink: 0; }
+.chip[aria-pressed="false"] { opacity: .68; }
+.chip[aria-pressed="true"] { background: var(--bg); font-weight: 600; opacity: 1; box-shadow: inset 0 -3px 0 var(--ink); }
+.chip.featured-chip[aria-pressed="true"] { background: var(--ink); color: var(--card); box-shadow: none; }
+.chip.routes-chip {
+  background: var(--ink); color: var(--amber); font-weight: 600;
+  border-right: 2px solid var(--ink); opacity: 1;
+}
+.chip.routes-chip[aria-pressed="true"] { background: var(--amber); color: #171F23; box-shadow: none; }
+.chip.clear-chip {
+  display: none; background: #EFE7DE; color: var(--accent); font-weight: 600; opacity: 1;
+}
+.chip.clear-chip.visible { display: inline-flex; }
+.chip .n { font-weight: 600; opacity: .75; }
+
+/* ── Main Split Workspace ── */
+.wrap { flex: 1 1 auto; display: flex; min-height: 0; position: relative; }
+
+.sidebar {
+  width: 336px; flex: 0 0 auto;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  border-right: var(--line) solid var(--ink);
+  min-height: 0;
+}
+.sidebar-head {
+  padding: 10px 12px; border-bottom: var(--line) solid var(--ink);
+  background: var(--card); display: flex; align-items: center; gap: 8px;
+}
+.search-input {
+  width: 100%; padding: 9px 10px;
+  font-family: var(--mono); font-size: .84rem;
+  background: var(--bg); color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+.search-input::placeholder { color: var(--mid); }
+.close-drawer {
+  display: none; appearance: none; font: inherit; cursor: pointer;
+  padding: 9px 12px; background: var(--ink); color: var(--card);
+  border: 1.5px solid var(--ink); font-size: .78rem; font-weight: 600; white-space: nowrap;
+}
+
+.list { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.item {
+  padding: 12px 14px; border-bottom: 1px solid rgba(36, 34, 45, 0.25);
+  cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+  transition: background-color .12s ease;
+}
+.item:hover, .item.active { background: var(--card); }
+.item .sw { width: 12px; height: 12px; border: 1.5px solid var(--ink); flex: 0 0 auto; margin-top: 4px; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 2px; }
+.item-cat { font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mid); font-weight: 600; }
+.item-feat { font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 600; }
+.item h4 { font-family: var(--grot); font-size: 1rem; font-weight: 900; line-height: 1.1; }
+.item p { font-size: .78rem; color: var(--mid); margin-top: 4px; line-height: 1.45; }
+.empty-msg { padding: 24px 16px; font-size: .84rem; color: var(--mid); line-height: 1.55; }
+.sidebar-legal {
+  display: flex; gap: 12px; align-items: center;
+  padding: 9px 14px; border-top: 1.5px solid var(--ink);
+  background: var(--card); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+}
+.sidebar-legal a { text-decoration: none; color: var(--mid); }
+.sidebar-legal a:hover { color: var(--ink); text-decoration: underline; }
+.map-legal {
+  position: absolute; left: 10px; bottom: 10px; z-index: 21;
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 4px 8px; background: rgba(250, 246, 240, 0.9);
+  border: 1px solid rgba(36, 34, 45, 0.4);
+  font-size: .66rem; text-transform: uppercase; letter-spacing: .05em;
+}
+.map-legal a { text-decoration: none; color: var(--ink); }
+.map-legal a:hover { text-decoration: underline; }
+
+/* ── Map Container & Overlays ── */
+.map-stage { flex: 1 1 auto; position: relative; min-height: 0; min-width: 0; }
+#map { width: 100%; height: 100%; }
+
+/* Blank-state prompt card */
+.blank-prompt {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 20; width: min(390px, calc(100% - 28px));
+  background: var(--card); color: var(--ink);
+  border: 2px solid var(--ink); padding: 18px 18px 16px;
+}
+.blank-prompt.hidden { display: none; }
+.blank-prompt .kicker {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); font-weight: 600;
+}
+.blank-prompt h2 {
+  font-family: var(--grot); font-weight: 900; font-stretch: 86%;
+  font-size: 1.45rem; line-height: 1.02; text-transform: uppercase; margin-top: 4px;
+}
+.blank-prompt p { font-size: .82rem; color: var(--mid); margin-top: 8px; line-height: 1.45; }
+.quick-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.quick-pick {
+  appearance: none; font: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 10px; background: var(--bg); color: var(--ink);
+  border: 1.5px solid var(--ink); font-size: .72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.quick-pick:hover { background: var(--ink); color: var(--card); }
+.quick-pick .sw { width: 9px; height: 9px; border: 1px solid currentColor; }
+.quick-pick.route-pick { background: var(--ink); color: var(--amber); }
+
+/* Hidden Easter-Egg Späti Mode Button (tucked subtly bottom-right) */
+.spati-secret {
+  position: absolute; right: 10px; bottom: 34px; z-index: 22;
+  appearance: none; cursor: pointer;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(250, 246, 240, 0.88);
+  border: 1.5px solid rgba(36, 34, 45, 0.45);
+  font-size: 1.05rem; line-height: 1;
+  opacity: .58; transition: opacity .15s ease, transform .15s ease, background-color .15s ease;
+}
+.spati-secret:hover { opacity: 1; transform: scale(1.08); border-color: var(--ink); }
+.spati-secret[aria-pressed="true"] {
+  opacity: 1; background: var(--amber); border: 2px solid var(--ink);
+  transform: scale(1.1);
+}
+
+/* Active Späti Mode Banner */
+.spati-banner {
+  display: none;
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 24;
+  max-width: calc(100% - 24px);
+  background: var(--ink); color: var(--card);
+  border: 2px solid var(--amber);
+  padding: 8px 10px 8px 14px; gap: 12px; align-items: center;
+  font-size: .76rem;
+}
+.spati-banner.active { display: flex; }
+.spati-banner b { color: var(--amber); }
+.spati-exit {
+  appearance: none; font: inherit; cursor: pointer;
+  padding: 4px 9px; background: var(--amber); color: #171F23;
+  border: 0; font-weight: 600; font-size: .72rem; text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Routes Panel Overlay ── */
+.routes-panel {
+  display: none;
+  position: absolute; top: 12px; left: 12px; z-index: 28;
+  width: min(360px, calc(100% - 24px)); max-height: calc(100% - 24px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: var(--card); color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.routes-panel.open { display: block; }
+.routes-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 14px; background: var(--ink); color: var(--card);
+  position: sticky; top: 0; z-index: 2;
+}
+.routes-head h3 { font-family: var(--grot); font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; }
+.routes-close {
+  appearance: none; background: transparent; color: var(--card);
+  border: 1px solid rgba(250,246,240,.4); padding: 4px 9px;
+  font: inherit; font-size: .74rem; cursor: pointer;
+}
+.route-card {
+  padding: 13px 14px; border-bottom: 1.5px solid var(--ink);
+  cursor: pointer; transition: background-color .12s ease;
+}
+.route-card:last-child { border-bottom: 0; }
+.route-card:hover, .route-card.active { background: var(--bg); }
+.route-card-top { display: flex; align-items: center; gap: 8px; }
+.route-dot { width: 12px; height: 12px; border: 1.5px solid var(--ink); flex-shrink: 0; }
+.route-card h4 { font-family: var(--grot); font-size: 1.05rem; font-weight: 900; line-height: 1.1; }
+.route-sub { font-size: .74rem; color: var(--mid); margin-top: 4px; line-height: 1.4; }
+.route-detail { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(36,34,45,.25); }
+.route-card.active .route-detail { display: block; }
+.route-stops { list-style: none; counter-reset: rstop; margin-bottom: 12px; }
+.route-stops li {
+  counter-increment: rstop; position: relative;
+  padding: 0 0 9px 28px; font-size: .78rem; cursor: pointer;
+}
+.route-stops li::before {
+  content: counter(rstop, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px; width: 21px;
+  font-size: .66rem; font-weight: 600; text-align: center;
+  border: 1px solid var(--ink); background: var(--card);
+}
+.route-stops li b { display: block; line-height: 1.25; }
+.route-stops li span { display: block; font-size: .72rem; color: var(--mid); margin-top: 1px; }
+.route-btns { display: flex; flex-direction: column; gap: 6px; }
+.route-clear {
+  appearance: none; font: inherit; cursor: pointer; width: 100%;
+  padding: 8px 10px; background: transparent; color: var(--mid);
+  border: 1px dashed var(--mid); font-size: .7rem; text-transform: uppercase; letter-spacing: .05em;
+}
+.route-clear:hover { color: var(--ink); border-color: var(--ink); }
+
+.route-pin {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--grot); font-weight: 900; font-size: .72rem;
+  color: #FAF6F0; border: 2px solid #24222D; cursor: pointer;
+}
+
+/* ── Regular Markers & Popups ── */
+.pin {
+  width: 14px; height: 14px;
+  border: 2px solid #24222D; cursor: pointer;
+  transition: transform .12s ease;
+}
+.pin:hover { transform: scale(1.25); }
+.pin.feat {
+  width: 17px; height: 17px;
+  border-width: 2.5px; border-color: #FAF6F0;
+  outline: 2px solid #24222D;
+}
+
+.maplibregl-popup-content {
+  font-family: var(--mono);
+  background: var(--card); color: var(--ink);
+  border-radius: 0; border: 2px solid var(--ink);
+  padding: 13px 14px; box-shadow: none;
+  max-width: min(280px, calc(100vw - 32px));
+}
+.maplibregl-popup-tip { border-top-color: var(--ink) !important; }
+.pop-meta {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mid);
+  margin-bottom: 5px; font-weight: 600;
+}
+.pop-sw { width: 9px; height: 9px; border: 1px solid var(--ink); display: inline-block; }
+.pop-title { font-family: var(--grot); font-size: 1.15rem; font-weight: 900; line-height: 1.08; margin-bottom: 5px; }
+.pop-photo {
+  width: calc(100% + 28px); margin: -13px -14px 10px;
+  aspect-ratio: 16 / 10; object-fit: cover; display: block;
+  border-bottom: 2px solid var(--ink);
+}
+.pop-note {
+  font-family: var(--hand); font-size: 1.02rem; line-height: 1.25;
+  color: var(--accent); margin: 6px 0;
+}
+.pop-sub { font-size: .74rem; color: var(--mid); margin: 4px 0; line-height: 1.4; }
+.pop-feat { font-size: .7rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.pop-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.pop-row { display: flex; gap: 6px; }
+.pop-gmaps {
+  flex: 1; display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 10px; background: var(--ink); color: var(--card);
+  text-decoration: none; font-size: .74rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.pop-gmaps:hover { background: var(--amber); color: #171F23; }
+.pop-share {
+  appearance: none; font: inherit; cursor: pointer;
+  padding: 9px 10px; background: var(--bg); color: var(--ink);
+  border: 1.5px solid var(--ink); font-size: .72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.pop-share:hover { background: var(--dusk); }
+.pop-tour {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 10px; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--ink);
+  text-decoration: none; font-size: .7rem; font-weight: 600;
+}
+.pop-tour:hover { background: var(--dusk); }
+
+/* ── Mobile Drawer Toggle ── */
+.mobile-toggle {
+  display: none;
+  position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 23; appearance: none; cursor: pointer;
+  padding: 11px 18px;
+  background: var(--ink); color: var(--card);
+  border: 2px solid var(--amber); border-radius: 999px;
+  font-family: var(--grot); font-weight: 800; font-size: .88rem;
+  white-space: nowrap;
+}
+.mobile-toggle.hidden { display: none !important; }
+
+@media (max-width: 780px) {
+  .bar { grid-template-columns: auto auto 1fr auto; }
+  .bar-tag { display: none; }
+  .bar-cta .full { display: none; }
+  .bar-cta .short { display: inline; }
+  .bar-cta { margin: 6px 8px; padding: 5px 10px 5px 6px; }
+  .mobile-toggle { display: inline-flex; align-items: center; gap: 8px; }
+  .close-drawer { display: inline-block; }
+  .sidebar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 70dvh; z-index: 40;
+    border-right: 0; border-top: 2px solid var(--ink);
+    transform: translateY(105%);
+    transition: transform .24s ease;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sidebar.open { transform: translateY(0); }
+  .routes-panel {
+    position: fixed; left: 0; right: 0; top: auto; bottom: 0;
+    width: 100%; max-height: 70dvh; z-index: 42;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .spati-secret { bottom: 68px; right: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="index.html">berlines<span>.es</span></a>
+  <a class="nav-back" href="index.html">← Tours</a>
+  <span class="bar-tag">Mi mapa de Berlín · capa a capa</span>
+  <a class="bar-cta" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Vi%20tu%20mapa%20y%20quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">
+    <img src="img/carlos-avatar.jpg" alt="Carlos Maza">
+    <span class="full">Vamos a construir el tuyo →</span>
+    <span class="short">Tu Berlín →</span>
+  </a>
+</header>
+
+<div class="filters-wrap">
+  <div class="filters-bar" id="filters" role="toolbar" aria-label="Categorías del mapa"></div>
+</div>
+
+<div class="wrap">
+  <aside class="sidebar" id="sidebar" aria-label="Lista de lugares">
+    <div class="sidebar-head">
+      <input id="search" class="search-input" type="search" placeholder="Buscar lugar o barrio…" aria-label="Buscar lugar o barrio">
+      <button id="close-drawer" class="close-drawer" type="button">Cerrar ✕</button>
+    </div>
+    <div class="list" id="list"></div>
+    <nav class="sidebar-legal" aria-label="Aviso legal">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </aside>
+
+  <div class="map-stage">
+    <div id="map"></div>
+    <nav class="map-legal" aria-label="Legal">
+      <a href="impressum.html">Impressum</a>
+      <span aria-hidden="true">·</span>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+
+    <!-- Starts blank: prompts user to pick a category or route -->
+    <div class="blank-prompt" id="blank-prompt">
+      <span class="kicker">229 rincones · 11 capas</span>
+      <h2>Elige una categoría para empezar</h2>
+      <p>El mapa arranca limpio para no abrumarte. Toca una o varias categorías arriba, o abre <b>⇢ Rutas</b> para ver recorridos a pie.</p>
+      <div class="quick-picks" id="quick-picks"></div>
+    </div>
+
+    <!-- Active Späti mode bar -->
+    <div class="spati-banner" id="spati-banner">
+      <span id="spati-status"><b>🍺 Modo Späti</b> · Cargando…</span>
+      <button type="button" class="spati-exit" id="spati-exit">Salir ✕</button>
+    </div>
+
+    <!-- Subtle hidden Späti easter egg button -->
+    <button type="button" class="spati-secret" id="spati-secret" aria-pressed="false" title="Modo Späti · Spätis abiertos en Berlín">🍺</button>
+
+    <!-- Curated walking routes panel -->
+    <aside class="routes-panel" id="routes-panel" aria-label="Rutas recomendadas">
+      <div class="routes-head">
+        <h3>Rutas en el mapa</h3>
+        <button type="button" class="routes-close" id="routes-close">Cerrar ✕</button>
+      </div>
+      <div id="routes-list"></div>
+    </aside>
+
+    <button id="mobile-toggle" class="mobile-toggle hidden" type="button">Ver lista ▲</button>
+  </div>
+</div>
+
+<script src="assets/vendor/maplibre-gl.js"></script>
+<script>
+const CATS = {
+  'street-art':  { label: 'Street art',          color: '#6F8F3C' },
+  'bares':       { label: 'Bares',               color: '#E69A52' },
+  'comida':      { label: 'Comida',              color: '#C96857' },
+  'naturaleza':  { label: 'Naturaleza',          color: '#3B7A75' },
+  'monumentos':  { label: 'Monumentos',          color: '#7D5A78' },
+  'prusiano':    { label: 'Edificios prusianos', color: '#4B6285' },
+  'imperial':    { label: 'Edificios imperiales',color: '#A67C46' },
+  'nazi':        { label: 'Edificios nazis',     color: '#4A4E50' },
+  'comunista':   { label: 'Edificios comunistas',color: '#A84448' },
+  'brutalismo':  { label: 'Brutalismo',          color: '#747874' },
+  'bauhaus':     { label: 'Bauhaus',             color: '#2B689C' }
+};
+
+const TOUR_ANCHORS = {
+  'Free Tour': 'free-tour',
+  'Potsdam': 'potsdam',
+  'Tiergarten': 'tiergarten',
+  'Kayak': 'kayak',
+  'Berlín al completo': 'berlin-completo',
+  'Tour de la cerveza': 'cerveza',
+  'Berlín Alternativo': 'alternativo',
+  'El Muro de Berlín': 'muro',
+  'Sachsenhausen': 'sachsenhausen',
+  'Nazismo en Berlín': 'nazismo',
+  'Treptower Park': 'treptower',
+  'Schöneweide': 'schoneweide',
+  'Grunewald': 'grunewald'
+};
+
+const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const slugify = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://tiles.openfreemap.org/styles/positron',
+  center: [13.405, 52.512],
+  zoom: 11.4,
+  attributionControl: true
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+const sidebar = document.getElementById('sidebar');
+const mobileToggle = document.getElementById('mobile-toggle');
+const closeDrawer = document.getElementById('close-drawer');
+const searchInput = document.getElementById('search');
+const listEl = document.getElementById('list');
+const filtersEl = document.getElementById('filters');
+const blankPrompt = document.getElementById('blank-prompt');
+const quickPicksEl = document.getElementById('quick-picks');
+const routesPanel = document.getElementById('routes-panel');
+const routesListEl = document.getElementById('routes-list');
+const routesClose = document.getElementById('routes-close');
+const spatiBtn = document.getElementById('spati-secret');
+const spatiBanner = document.getElementById('spati-banner');
+const spatiStatus = document.getElementById('spati-status');
+const spatiExit = document.getElementById('spati-exit');
+
+mobileToggle.onclick = () => sidebar.classList.add('open');
+closeDrawer.onclick = () => sidebar.classList.remove('open');
+
+let records = [];
+let activeCats = {};
+let catButtons = {};
+let clearBtn = null;
+let featBtn = null;
+let routesBtn = null;
+let onlyFeatured = false;
+let query = '';
+let activeRouteId = null;
+let routeMarkers = [];
+let spatiMode = false;
+let spatiData = null;
+let spatiPopup = null;
+let mapLoaded = false;
+map.on('load', () => { mapLoaded = true; });
+function whenMapReady(fn) {
+  if (mapLoaded || map.isStyleLoaded()) fn();
+  else map.once('load', fn);
+}
+
+function anyCategoryActive() {
+  return Object.keys(activeCats).some(k => activeCats[k]);
+}
+
+function updateBlankState(visibleCount) {
+  const active = anyCategoryActive() || onlyFeatured || !!query || !!activeRouteId || spatiMode;
+  blankPrompt.classList.toggle('hidden', active);
+  if (clearBtn) clearBtn.classList.toggle('visible', (anyCategoryActive() || onlyFeatured || !!activeRouteId) && !spatiMode);
+  mobileToggle.classList.toggle('hidden', spatiMode || visibleCount === 0);
+}
+
+function applyFilters(shouldFit) {
+  const hasAnyCat = anyCategoryActive();
+  let visibleCount = 0;
+  const bounds = new maplibregl.LngLatBounds();
+
+  records.forEach(r => {
+    let show = false;
+    if (!spatiMode) {
+      const matchCat = hasAnyCat ? !!activeCats[r.p.category] : (onlyFeatured || !!query);
+      const matchFeat = !onlyFeatured || !!r.p.featured;
+      const hay = (r.p.name + ' ' + (r.p.neighborhood || '') + ' ' + (r.p.blurb || '')).toLowerCase();
+      const matchQ = !query || hay.indexOf(query) !== -1;
+      show = matchCat && matchFeat && matchQ;
+    }
+    r.el.style.display = show ? 'block' : 'none';
+    r.item.style.display = show ? 'flex' : 'none';
+    if (!show && r.m.getPopup().isOpen()) r.m.togglePopup();
+    if (show) {
+      visibleCount++;
+      bounds.extend([r.p.lng, r.p.lat]);
+    }
+  });
+
+  mobileToggle.textContent = 'Ver lista (' + visibleCount + ') ▲';
+  updateBlankState(visibleCount);
+
+  let empty = document.getElementById('empty-msg');
+  if (spatiMode) {
+    if (!empty) { empty = document.createElement('div'); empty.id = 'empty-msg'; empty.className = 'empty-msg'; listEl.appendChild(empty); }
+    empty.textContent = '🍺 Modo Späti activo: toca cualquier cerveza en el mapa para ver su dirección, horario y abrirla en Google Maps.';
+  } else if (visibleCount === 0) {
+    if (!empty) { empty = document.createElement('div'); empty.id = 'empty-msg'; empty.className = 'empty-msg'; listEl.appendChild(empty); }
+    empty.textContent = (hasAnyCat || onlyFeatured || query)
+      ? 'No hay lugares con esos filtros.'
+      : 'Elige una o más categorías arriba (o busca un lugar) para empezar a ver los pins en el mapa.';
+  } else if (empty) {
+    empty.remove();
+  }
+
+  if (shouldFit && visibleCount > 0 && !bounds.isEmpty()) {
+    map.fitBounds(bounds, { padding: 55, maxZoom: 14 });
+  }
+}
+
+function resetAllFilters() {
+  Object.keys(activeCats).forEach(k => {
+    activeCats[k] = false;
+    if (catButtons[k]) catButtons[k].setAttribute('aria-pressed', 'false');
+  });
+  onlyFeatured = false;
+  if (featBtn) featBtn.setAttribute('aria-pressed', 'false');
+  searchInput.value = '';
+  query = '';
+  clearActiveRoute();
+  applyFilters(false);
+}
+
+/* ── Hidden Späti Mode (WebGL clustered layer with cute beer icon!) ── */
+function createBeerCanvasImage() {
+  const size = 48;
+  const cv = document.createElement('canvas');
+  cv.width = size; cv.height = size;
+  const ctx = cv.getContext('2d');
+  // Badge circle behind beer for crisp legibility on Positron tiles
+  ctx.fillStyle = '#FAF6F0';
+  ctx.strokeStyle = '#24222D';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, 19, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Cute crisp beer mug glyph
+  ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🍺', size / 2 + 1, size / 2 + 1);
+  return ctx.getImageData(0, 0, size, size);
+}
+
+function removeSpatiLayers() {
+  if (spatiPopup) { spatiPopup.remove(); spatiPopup = null; }
+  ['spati-points', 'spati-cluster-count', 'spati-clusters'].forEach(id => {
+    if (map.getLayer(id)) map.removeLayer(id);
+  });
+  if (map.getSource('spati-src')) map.removeSource('spati-src');
+}
+
+function exitSpatiMode() {
+  if (!spatiMode) return;
+  spatiMode = false;
+  spatiBtn.setAttribute('aria-pressed', 'false');
+  spatiBanner.classList.remove('active');
+  removeSpatiLayers();
+  applyFilters(false);
+}
+
+function enterSpatiMode() {
+  // Clear all other pins and routes from the map!
+  Object.keys(activeCats).forEach(k => {
+    activeCats[k] = false;
+    if (catButtons[k]) catButtons[k].setAttribute('aria-pressed', 'false');
+  });
+  onlyFeatured = false;
+  if (featBtn) featBtn.setAttribute('aria-pressed', 'false');
+  clearActiveRoute();
+  routesPanel.classList.remove('open');
+  if (routesBtn) routesBtn.setAttribute('aria-pressed', 'false');
+  sidebar.classList.remove('open');
+
+  spatiMode = true;
+  spatiBtn.setAttribute('aria-pressed', 'true');
+  spatiBanner.classList.add('active');
+  spatiStatus.innerHTML = '<b>🍺 Modo Späti</b> · Cargando…';
+  applyFilters(false);
+
+  const renderSpatis = (list) => {
+    if (!spatiMode) return;
+    spatiStatus.innerHTML = `<b>🍺 Modo Späti</b> · ${list.length} Spätis en Berlín`;
+    removeSpatiLayers();
+
+    if (!map.hasImage('beer-pin')) {
+      map.addImage('beer-pin', createBeerCanvasImage(), { pixelRatio: 2 });
+    }
+
+    const features = list.map(s => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [s.lng, s.lat] },
+      properties: { n: s.n, h: s.h || '', a: s.a || '', lat: s.lat, lng: s.lng }
+    }));
+
+    map.addSource('spati-src', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features }
+    });
+
+    map.addLayer({
+      id: 'spati-points',
+      type: 'symbol',
+      source: 'spati-src',
+      layout: {
+        'icon-image': 'beer-pin',
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.52, 12, 0.72, 14.5, 1.0],
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true
+      }
+    });
+
+    map.flyTo({ center: [13.412, 52.508], zoom: 12.2 });
+  };
+
+  if (spatiData) {
+    whenMapReady(() => renderSpatis(spatiData));
+  } else {
+    fetch('spaetis.json', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => {
+        spatiData = data;
+        whenMapReady(() => renderSpatis(spatiData));
+      })
+      .catch(() => {
+        spatiStatus.innerHTML = '<b>🍺 Modo Späti</b> · No se pudo cargar spaetis.json';
+      });
+  }
+}
+
+map.on('click', 'spati-points', (e) => {
+  const feat = e.features && e.features[0];
+  if (!feat) return;
+  const props = feat.properties;
+  const coords = feat.geometry.coordinates.slice();
+  const gUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(props.lat + ',' + props.lng);
+  const html =
+    `<div class="pop-meta">🍺 Späti · OpenStreetMap</div>` +
+    `<h4 class="pop-title">${esc(props.n)}</h4>` +
+    (props.a ? `<p class="pop-sub">📍 ${esc(props.a)}</p>` : '') +
+    (props.h ? `<p class="pop-sub">🕒 ${esc(props.h)}</p>` : '') +
+    `<div class="pop-actions"><a class="pop-gmaps" href="${esc(gUrl)}" target="_blank" rel="noopener"><span>Abrir en Google Maps</span><span>↗</span></a></div>`;
+  if (spatiPopup) spatiPopup.remove();
+  spatiPopup = new maplibregl.Popup({ offset: 16, closeButton: false }).setLngLat(coords).setHTML(html).addTo(map);
+});
+
+map.on('mouseenter', 'spati-points', () => { map.getCanvas().style.cursor = 'pointer'; });
+map.on('mouseleave', 'spati-points', () => { map.getCanvas().style.cursor = ''; });
+
+spatiBtn.onclick = () => { if (spatiMode) exitSpatiMode(); else enterSpatiMode(); };
+spatiExit.onclick = exitSpatiMode;
+
+/* ── Routes System ── */
+function buildRouteGmapsUrl(stops) {
+  if (!stops || stops.length < 2) return 'https://www.google.com/maps';
+  const origin = stops[0].lat + ',' + stops[0].lng;
+  const dest = stops[stops.length - 1].lat + ',' + stops[stops.length - 1].lng;
+  const mid = stops.slice(1, -1).map(s => s.lat + ',' + s.lng).join('|');
+  return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' +
+    encodeURIComponent(origin) + '&destination=' + encodeURIComponent(dest) +
+    (mid ? '&waypoints=' + encodeURIComponent(mid) : '');
+}
+
+function clearActiveRoute() {
+  activeRouteId = null;
+  routeMarkers.forEach(m => m.remove());
+  routeMarkers = [];
+  if (map.getLayer('route-line')) map.removeLayer('route-line');
+  if (map.getLayer('route-casing')) map.removeLayer('route-casing');
+  if (map.getSource('route-src')) map.removeSource('route-src');
+  document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+  updateBlankState(records.filter(r => r.el.style.display !== 'none').length);
+}
+
+function drawRoute(route) {
+  if (spatiMode) exitSpatiMode();
+  clearActiveRoute();
+  activeRouteId = route.id;
+  const coords = route.stops.map(s => [s.lng, s.lat]);
+
+  const addLayers = () => {
+    map.addSource('route-src', {
+      type: 'geojson',
+      data: { type: 'Feature', geometry: { type: 'LineString', coordinates: coords } }
+    });
+    map.addLayer({
+      id: 'route-casing',
+      type: 'line',
+      source: 'route-src',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': '#24222D', 'line-width': 7 }
+    });
+    map.addLayer({
+      id: 'route-line',
+      type: 'line',
+      source: 'route-src',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': route.color || '#DE6B96', 'line-width': 4, 'line-dasharray': [2, 1.5] }
+    });
+  };
+  whenMapReady(addLayers);
+
+  const bounds = new maplibregl.LngLatBounds();
+  route.stops.forEach((s, i) => {
+    bounds.extend([s.lng, s.lat]);
+    const el = document.createElement('div');
+    el.className = 'route-pin';
+    el.style.background = route.color || '#DE6B96';
+    el.textContent = String(i + 1);
+    const gUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.lat + ',' + s.lng);
+    const popHtml =
+      `<div class="pop-meta"><span class="pop-sw" style="background:${route.color}"></span>${esc(route.name)} · Parada ${i + 1}</div>` +
+      `<h4 class="pop-title">${esc(s.name)}</h4>` +
+      (s.note ? `<p class="pop-note">“${esc(s.note)}”</p>` : '') +
+      `<div class="pop-actions"><a class="pop-gmaps" href="${esc(gUrl)}" target="_blank" rel="noopener"><span>Abrir parada en Google Maps</span><span>↗</span></a></div>`;
+    const popup = new maplibregl.Popup({ offset: 16, closeButton: false }).setHTML(popHtml);
+    const m = new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat]).setPopup(popup).addTo(map);
+    routeMarkers.push(m);
+  });
+
+  updateBlankState(records.filter(r => r.el.style.display !== 'none').length);
+  map.fitBounds(bounds, { padding: 60, maxZoom: 15 });
+}
+
+routesClose.onclick = () => {
+  routesPanel.classList.remove('open');
+  if (routesBtn) routesBtn.setAttribute('aria-pressed', 'false');
+};
+
+/* ── Load Main Places (Starts Blank!) ── */
+fetch('places.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(places => {
+    const orderedCats = Object.keys(CATS).filter(k => places.some(p => p.category === k));
+    places.forEach(p => { if (orderedCats.indexOf(p.category) === -1) orderedCats.push(p.category); });
+
+    // Start BLANK: all categories off initially!
+    orderedCats.forEach(cat => { activeCats[cat] = false; });
+
+    places.forEach((p, idx) => {
+      const slug = p.slug || (slugify(p.name) + '-' + idx);
+      p._slug = slug;
+      const meta = CATS[p.category] || { label: p.category, color: '#24222D' };
+      const gmapsUrl = p.gmaps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat + ',' + p.lng));
+      const tourSlug = p.tour && TOUR_ANCHORS[p.tour] ? TOUR_ANCHORS[p.tour] : '';
+
+      const el = document.createElement('div');
+      el.className = 'pin' + (p.featured ? ' feat' : '');
+      el.style.background = meta.color;
+      el.style.display = 'none';
+      el.title = p.name;
+
+      const popupNode = document.createElement('div');
+      popupNode.innerHTML =
+        (p.photo ? `<img class="pop-photo" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '') +
+        `<div class="pop-meta"><span class="pop-sw" style="background:${meta.color}"></span>${esc(meta.label)}${p.neighborhood ? ' · ' + esc(p.neighborhood) : ''}</div>` +
+        `<h4 class="pop-title">${esc(p.name)}</h4>` +
+        (p.featured ? `<div class="pop-feat">★ Recomendación destacada</div>` : '') +
+        (p.blurb ? `<p class="pop-note">“${esc(p.blurb)}”</p>` : '') +
+        `<div class="pop-actions">` +
+          `<div class="pop-row">` +
+            `<a class="pop-gmaps" href="${esc(gmapsUrl)}" target="_blank" rel="noopener"><span>Google Maps</span><span>↗</span></a>` +
+            `<button type="button" class="pop-share" data-slug="${esc(slug)}" title="Copiar enlace directo a este pin">Link</button>` +
+          `</div>` +
+          (tourSlug ? `<a class="pop-tour" href="index.html#${tourSlug}"><span>Lo vemos en: ${esc(p.tour)}</span><span>→</span></a>` : '') +
+        `</div>`;
+
+      const shareBtn = popupNode.querySelector('.pop-share');
+      shareBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        const url = window.location.origin + window.location.pathname + '#' + slug;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => {
+            shareBtn.textContent = '✓';
+            setTimeout(() => { shareBtn.textContent = 'Link'; }, 1400);
+          });
+        }
+      };
+
+      const popup = new maplibregl.Popup({ offset: 14, closeButton: false }).setDOMContent(popupNode);
+      const m = new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).setPopup(popup).addTo(map);
+      el.addEventListener('click', () => { history.replaceState(null, '', '#' + slug); });
+
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.style.display = 'none';
+      item.innerHTML =
+        `<span class="sw" style="background:${meta.color}"></span>` +
+        `<div>` +
+          `<div class="item-meta"><span class="item-cat">${esc(meta.label)}${p.neighborhood ? ' · ' + esc(p.neighborhood) : ''}</span>` +
+          (p.featured ? `<span class="item-feat">★</span>` : '') + `</div>` +
+          `<h4>${esc(p.name)}</h4>` +
+          (p.blurb ? `<p>${esc(p.blurb)}</p>` : '') +
+        `</div>`;
+
+      const focusSpot = () => {
+        if (spatiMode) exitSpatiMode();
+        if (!activeCats[p.category]) {
+          activeCats[p.category] = true;
+          if (catButtons[p.category]) catButtons[p.category].setAttribute('aria-pressed', 'true');
+          applyFilters(false);
+        }
+        records.forEach(x => {
+          x.item.classList.remove('active');
+          if (x.m !== m && x.m.getPopup().isOpen()) x.m.togglePopup();
+        });
+        item.classList.add('active');
+        sidebar.classList.remove('open');
+        history.replaceState(null, '', '#' + slug);
+        map.flyTo({ center: [p.lng, p.lat], zoom: 15.5 });
+        if (!m.getPopup().isOpen()) m.togglePopup();
+      };
+
+      item.onclick = focusSpot;
+      listEl.appendChild(item);
+      records.push({ p, m, el, item, focusSpot });
+    });
+
+    // Routes button chip
+    routesBtn = document.createElement('button');
+    routesBtn.className = 'chip routes-chip';
+    routesBtn.setAttribute('aria-pressed', 'false');
+    routesBtn.innerHTML = `⇢ Rutas`;
+    routesBtn.onclick = () => {
+      const open = routesPanel.classList.toggle('open');
+      routesBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+      if (open) {
+        sidebar.classList.remove('open');
+        blankPrompt.classList.add('hidden');
+      } else {
+        updateBlankState(records.filter(r => r.el.style.display !== 'none').length);
+      }
+    };
+    filtersEl.appendChild(routesBtn);
+
+    // Clear all chip
+    clearBtn = document.createElement('button');
+    clearBtn.className = 'chip clear-chip';
+    clearBtn.textContent = '✕ Limpiar';
+    clearBtn.onclick = resetAllFilters;
+    filtersEl.appendChild(clearBtn);
+
+    // Featured toggle chip
+    featBtn = document.createElement('button');
+    featBtn.className = 'chip featured-chip';
+    featBtn.setAttribute('aria-pressed', 'false');
+    featBtn.innerHTML = `★ Destacados`;
+    featBtn.onclick = () => {
+      if (spatiMode) exitSpatiMode();
+      onlyFeatured = !onlyFeatured;
+      featBtn.setAttribute('aria-pressed', onlyFeatured ? 'true' : 'false');
+      applyFilters(onlyFeatured && !anyCategoryActive());
+    };
+    filtersEl.appendChild(featBtn);
+
+    // Category filter chips (all start OFF)
+    orderedCats.forEach(cat => {
+      const meta = CATS[cat] || { label: cat, color: '#24222D' };
+      const count = places.filter(p => p.category === cat).length;
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span class="sw" style="background:${meta.color}"></span>${esc(meta.label)} <span class="n">${count}</span>`;
+      b.onclick = () => {
+        if (spatiMode) exitSpatiMode();
+        const wasBlank = !anyCategoryActive();
+        activeCats[cat] = !activeCats[cat];
+        b.setAttribute('aria-pressed', activeCats[cat] ? 'true' : 'false');
+        applyFilters(wasBlank && activeCats[cat]);
+      };
+      catButtons[cat] = b;
+      filtersEl.appendChild(b);
+    });
+
+    // Quick-starter buttons inside the blank-state card
+    ['street-art', 'comida', 'bares', 'naturaleza', 'brutalismo'].forEach(cat => {
+      if (!catButtons[cat]) return;
+      const meta = CATS[cat];
+      const qp = document.createElement('button');
+      qp.type = 'button';
+      qp.className = 'quick-pick';
+      qp.innerHTML = `<span class="sw" style="background:${meta.color}"></span>${esc(meta.label)}`;
+      qp.onclick = () => catButtons[cat].click();
+      quickPicksEl.appendChild(qp);
+    });
+    const qr = document.createElement('button');
+    qr.type = 'button';
+    qr.className = 'quick-pick route-pick';
+    qr.textContent = '⇢ Ver rutas';
+    qr.onclick = () => routesBtn.click();
+    quickPicksEl.appendChild(qr);
+
+    searchInput.addEventListener('input', () => {
+      if (spatiMode) exitSpatiMode();
+      query = searchInput.value.trim().toLowerCase();
+      applyFilters(false);
+    });
+
+    // If opened via Reel deep-link (#slug), auto-open that pin; otherwise stay clean & blank!
+    const initialHash = window.location.hash.replace(/^#/, '');
+    const deepMatch = initialHash ? records.find(r => r.p._slug === initialHash) : null;
+    if (deepMatch) {
+      map.once('load', () => deepMatch.focusSpot());
+    } else {
+      applyFilters(false);
+    }
+  })
+  .catch(() => {
+    listEl.innerHTML = '<div class="empty-msg">No se pudo cargar places.json. Abre la página desde localhost o GitHub Pages.</div>';
+  });
+
+fetch('routes.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(routes => {
+    routes.forEach(route => {
+      const card = document.createElement('div');
+      card.className = 'route-card';
+      const gmapsRouteUrl = buildRouteGmapsUrl(route.stops);
+      const waMsg = '¡Hola, Carlos! Vi la ruta "' + route.name + '" en tu mapa y me gustaría hacerla contigo.';
+      const waUrl = 'https://wa.me/4915567304172?text=' + encodeURIComponent(waMsg);
+
+      const stopsHtml = route.stops.map((s, idx) =>
+        `<li data-idx="${idx}"><b>${esc(s.name)}</b>${s.note ? `<span>${esc(s.note)}</span>` : ''}</li>`
+      ).join('');
+
+      card.innerHTML =
+        `<div class="route-card-top"><span class="route-dot" style="background:${route.color}"></span><h4>${esc(route.name)}</h4></div>` +
+        `<p class="route-sub">${esc(route.subtitle)} · ${route.stops.length} paradas</p>` +
+        `<div class="route-detail">` +
+          `<ol class="route-stops">${stopsHtml}</ol>` +
+          `<div class="route-btns">` +
+            `<a class="pop-gmaps" href="${esc(gmapsRouteUrl)}" target="_blank" rel="noopener"><span>Abrir ruta en Google Maps</span><span>↗</span></a>` +
+            `<a class="pop-tour" href="${esc(waUrl)}" target="_blank" rel="noopener"><span>Hacerla con Carlos por WhatsApp</span><span>→</span></a>` +
+            `<button type="button" class="route-clear">Quitar línea del mapa</button>` +
+          `</div>` +
+        `</div>`;
+
+      card.addEventListener('click', (ev) => {
+        if (ev.target.closest('a') || ev.target.closest('.route-clear')) return;
+        const stopLi = ev.target.closest('li[data-idx]');
+        if (stopLi && activeRouteId === route.id) {
+          const i = Number(stopLi.dataset.idx);
+          const s = route.stops[i];
+          if (window.innerWidth <= 780) routesPanel.classList.remove('open');
+          map.flyTo({ center: [s.lng, s.lat], zoom: 16 });
+          if (routeMarkers[i] && !routeMarkers[i].getPopup().isOpen()) routeMarkers[i].togglePopup();
+          return;
+        }
+        drawRoute(route);
+        document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+
+      card.querySelector('.route-clear').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        clearActiveRoute();
+      });
+
+      routesListEl.appendChild(card);
+    });
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

@@ -1,527 +1,196 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog – Berlin Joven</title>
-    <meta name="description" content="Historias, curiosidades y guías de Berlín en español. Por Berlin Joven.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-
-        /* ══════════════════════════════════════════════════════════
-           DESIGN SYSTEM — identical to main site
-        ══════════════════════════════════════════════════════════ */
-        :root {
-            --bg:      #08080F;
-            --surface: #0E0E1B;
-            --surface2:#141424;
-            --surface3:#1C1C2E;
-            --border:  #20203A;
-            --border2: #2C2C48;
-            --text:    #EEEEF8;
-            --text2:   #7A7AA0;
-            --text3:   #44446A;
-            --red:     #E04030;
-            --gold:    #C9A050;
-            --green:   #22C55E;
-        }
-
-        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-        html { scroll-behavior:smooth; }
-        body { font-family:'Inter',sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
-        ::-webkit-scrollbar { width:6px; }
-        ::-webkit-scrollbar-track { background:var(--bg); }
-        ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
-
-        /* ══════════════════════════════════════════════════════════
-           NAV
-        ══════════════════════════════════════════════════════════ */
-        nav {
-            position:sticky; top:0; z-index:100;
-            background:rgba(8,8,15,0.85);
-            backdrop-filter:blur(16px);
-            -webkit-backdrop-filter:blur(16px);
-            border-bottom:1px solid var(--border);
-            padding:0 52px; height:58px;
-            display:flex; align-items:center; justify-content:space-between;
-        }
-        .nav-brand {
-            font-family:'Oswald',sans-serif; font-size:17px; font-weight:700;
-            letter-spacing:3px; text-transform:uppercase;
-            text-decoration:none; color:var(--text);
-        }
-        .nav-brand span { color:var(--red); }
-        .nav-right { display:flex; align-items:center; gap:24px; }
-        .nav-back {
-            font-size:12px; color:var(--text2); text-decoration:none;
-            letter-spacing:1px; text-transform:uppercase;
-            transition:color 0.2s; display:flex; align-items:center; gap:6px;
-        }
-        .nav-back:hover { color:var(--text); }
-        .nav-back svg { flex-shrink:0; }
-
-        /* Hamburger */
-        .nav-hamburger {
-            display:none; flex-direction:column; justify-content:center;
-            gap:5px; cursor:pointer; background:none; border:none; padding:8px 4px;
-        }
-        .nav-hamburger span {
-            display:block; width:22px; height:2px; background:var(--text2);
-            transition:transform 0.25s ease, opacity 0.2s ease, background 0.2s;
-        }
-        .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); background:var(--text); }
-        .nav-hamburger.open span:nth-child(2) { opacity:0; }
-        .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); background:var(--text); }
-
-        /* ══════════════════════════════════════════════════════════
-           HERO
-        ══════════════════════════════════════════════════════════ */
-        .blog-hero {
-            padding:80px 52px 64px;
-            border-bottom:1px solid var(--border);
-            background:
-                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,160,80,0.07) 0%, transparent 70%),
-                var(--bg);
-        }
-        .blog-tag {
-            font-size:11px; font-weight:600; letter-spacing:3px;
-            text-transform:uppercase; color:var(--gold);
-            margin-bottom:16px;
-            opacity:0; animation:fadeUpEl 0.5s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
-        }
-        .blog-hero h1 {
-            font-family:'Oswald',sans-serif;
-            font-size:clamp(36px, 5.5vw, 52px);
-            font-weight:700; letter-spacing:-0.5px; line-height:1.05; margin-bottom:16px;
-            opacity:0; animation:fadeUpEl 0.6s cubic-bezier(0.22,1,0.36,1) 0.25s forwards;
-        }
-        .blog-hero p {
-            font-size:16px; color:var(--text2); max-width:500px; line-height:1.7;
-            opacity:0; animation:fadeUpEl 0.55s cubic-bezier(0.22,1,0.36,1) 0.4s forwards;
-        }
-
-        @keyframes fadeUpEl {
-            0%   { opacity:0; transform:translateY(22px); }
-            100% { opacity:1; transform:none; }
-        }
-
-        /* ══════════════════════════════════════════════════════════
-           FILTER TABS
-        ══════════════════════════════════════════════════════════ */
-        .filter-bar {
-            padding:0 52px;
-            border-bottom:1px solid var(--border);
-            display:flex; gap:0; overflow-x:auto;
-            -ms-overflow-style:none; scrollbar-width:none;
-        }
-        .filter-bar::-webkit-scrollbar { display:none; }
-        .filter-btn {
-            font-size:12px; letter-spacing:1px; text-transform:uppercase;
-            color:var(--text3); background:none; border:none; cursor:pointer;
-            padding:16px 20px; border-bottom:2px solid transparent;
-            transition:color 0.2s, border-color 0.2s;
-            white-space:nowrap; font-family:'Inter',sans-serif;
-        }
-        .filter-btn:hover { color:var(--text2); }
-        .filter-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
-
-        /* ══════════════════════════════════════════════════════════
-           POSTS GRID
-        ══════════════════════════════════════════════════════════ */
-        .posts-section { padding:64px 52px; max-width:1100px; margin:0 auto; }
-        .posts-grid {
-            display:grid;
-            grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
-            gap:1px; background:var(--border);
-        }
-        .post-card {
-            background:var(--bg); padding:0;
-            cursor:pointer; transition:background 0.2s;
-            display:flex; flex-direction:column; overflow:hidden;
-        }
-        .post-card:hover { background:var(--surface); }
-        .post-thumb {
-            height: 220px; overflow:hidden; flex-shrink:0;
-        }
-        .post-thumb img {
-            width:100%; height:100%; object-fit:cover;
-            opacity:0.85; transition:opacity 0.3s, transform 0.4s;
-            display:block;
-        }
-        .post-card:hover .post-thumb img { opacity:1; transform:scale(1.03); }
-        .post-card .post-cat,
-        .post-card .post-title,
-        .post-card .post-excerpt,
-        .post-card .post-meta { padding-left:32px; padding-right:32px; }
-        .post-card .post-cat { padding-top:28px; }
-        .post-card .post-meta { padding-bottom:32px; }
-        .post-cat {
-            font-size:10px; letter-spacing:2px; text-transform:uppercase;
-            color:var(--gold); margin-bottom:14px;
-            display:flex; align-items:center; gap:8px;
-        }
-        .post-cat::before {
-            content:''; display:block;
-            width:20px; height:1px; background:var(--gold);
-        }
-        .post-title {
-            font-family:'Oswald',sans-serif; font-size:22px; font-weight:600;
-            line-height:1.2; margin-bottom:12px; letter-spacing:0.2px;
-        }
-        .post-excerpt {
-            font-size:13.5px; color:var(--text2); line-height:1.7;
-            flex:1; margin-bottom:24px;
-        }
-        .post-meta {
-            display:flex; align-items:center; justify-content:space-between;
-            font-size:11px; color:var(--text3); letter-spacing:0.5px;
-        }
-        .post-read {
-            font-size:11px; color:var(--text3); letter-spacing:1px;
-            text-transform:uppercase;
-            display:flex; align-items:center; gap:5px;
-            transition:color 0.2s;
-        }
-        .post-card:hover .post-read { color:var(--gold); }
-
-        /* ══════════════════════════════════════════════════════════
-           FULL POST VIEW
-        ══════════════════════════════════════════════════════════ */
-        .post-view { display:none; padding:64px 52px; max-width:740px; margin:0 auto; }
-        .post-view.visible { display:block; }
-        .posts-section.hidden { display:none; }
-
-        .post-view-back {
-            font-size:12px; color:var(--text2); text-decoration:none; cursor:pointer;
-            letter-spacing:1px; text-transform:uppercase;
-            display:inline-flex; align-items:center; gap:6px;
-            margin-bottom:40px; background:none; border:none;
-            transition:color 0.2s;
-        }
-        .post-view-back:hover { color:var(--text); }
-
-        .post-view-cat {
-            font-size:10px; letter-spacing:2px; text-transform:uppercase;
-            color:var(--gold); margin-bottom:14px;
-        }
-        .post-view h1 {
-            font-family:'Oswald',sans-serif;
-            font-size:clamp(30px, 4.5vw, 42px);
-            font-weight:700; letter-spacing:-0.3px; line-height:1.1; margin-bottom:16px;
-        }
-        .post-view-meta {
-            font-size:12px; color:var(--text3); letter-spacing:0.5px;
-            margin-bottom:48px; padding-bottom:32px;
-            border-bottom:1px solid var(--border);
-        }
-        .post-view-body { font-size:16px; color:var(--text2); line-height:1.85; }
-        .post-view-body p { margin-bottom:20px; }
-        .post-view-body h2 {
-            font-family:'Oswald',sans-serif; font-size:24px; font-weight:600;
-            color:var(--text); margin:40px 0 16px; letter-spacing:0.2px;
-        }
-        .post-view-body h3 {
-            font-family:'Oswald',sans-serif; font-size:18px; font-weight:500;
-            color:var(--text); margin:28px 0 10px;
-        }
-        .post-view-body strong { color:var(--text); font-weight:600; }
-        .post-view-body em { color:var(--gold); font-style:normal; }
-        .post-view-body blockquote {
-            border-left:3px solid var(--gold); padding:16px 20px;
-            background:var(--surface); margin:28px 0; border-radius:0 4px 4px 0;
-            font-style:italic; color:var(--text2);
-            position:relative;
-        }
-
-        /* ══════════════════════════════════════════════════════════
-           FOOTER
-        ══════════════════════════════════════════════════════════ */
-        footer {
-            background:var(--surface); border-top:1px solid var(--border);
-            padding:36px 52px; text-align:center;
-        }
-        .footer-brand {
-            font-family:'Oswald',sans-serif; font-size:16px; font-weight:700;
-            letter-spacing:3px; text-transform:uppercase; color:var(--text);
-            margin-bottom:12px;
-        }
-        .footer-brand span { color:var(--red); }
-        .footer-copy { font-size:11px; color:var(--text3); letter-spacing:1px; }
-
-        /* ══════════════════════════════════════════════════════════
-           FADE-UP ON SCROLL
-        ══════════════════════════════════════════════════════════ */
-        .js-ready .fade-up {
-            opacity:0; transform:translateY(24px);
-            transition:opacity 0.55s cubic-bezier(0.22,1,0.36,1),
-                        transform 0.55s cubic-bezier(0.22,1,0.36,1);
-        }
-        .js-ready .fade-up.is-visible { opacity:1; transform:none; }
-
-        /* ══════════════════════════════════════════════════════════
-           RESPONSIVE
-        ══════════════════════════════════════════════════════════ */
-        @media (max-width:768px) {
-            nav { padding:0 20px; }
-            .nav-right .nav-back { display:none; }
-            .nav-hamburger { display:flex; }
-
-            /* Mobile nav drawer */
-            .nav-mobile-links {
-                display:none;
-                position:fixed; top:58px; left:0; right:0;
-                background:rgba(8,8,15,0.97);
-                backdrop-filter:blur(20px);
-                -webkit-backdrop-filter:blur(20px);
-                border-bottom:1px solid var(--border);
-                flex-direction:column; z-index:99;
-                padding:4px 0 16px;
-            }
-            .nav-mobile-links.open { display:flex; }
-            .nav-mobile-links a {
-                display:block; padding:15px 24px;
-                font-size:13px; letter-spacing:1px; text-transform:uppercase;
-                color:var(--text2); text-decoration:none;
-                border-bottom:1px solid var(--border);
-                transition:color 0.2s;
-            }
-            .nav-mobile-links a:hover { color:var(--text); }
-
-            .blog-hero { padding:52px 24px 44px; }
-            .filter-bar { padding:0 20px; }
-            .posts-section { padding:44px 0; }
-            .post-view { padding:44px 24px; }
-            footer { padding:32px 24px; }
-        }
-
-        /* ══════════════════════════════════════════════════════════
-           REDUCED MOTION
-        ══════════════════════════════════════════════════════════ */
-        @media (prefers-reduced-motion:reduce) {
-            .blog-tag, .blog-hero h1, .blog-hero p { opacity:1 !important; animation:none !important; }
-            .js-ready .fade-up { opacity:1 !important; transform:none !important; transition:none !important; }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog · Guías locales e historias de Berlín en español · berlines.es</title>
+<meta name="description" content="10 guías locales de Berlín en español escritas desde las calles por Carlos Maza: itinerario de 3 días, Sachsenhausen, Potsdam, Spätis, Muro, Kreuzberg, cerveza, comida barata, naturaleza y arquitectura.">
+<link rel="canonical" href="https://berlines.es/blog/">
+<meta property="og:title" content="Blog · Berlín, sin filtros · berlines.es">
+<meta property="og:description" content="Guías prácticas, historia, cerveza, comida barata, naturaleza y arquitectura de Berlín en español.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://berlines.es/blog/">
+<meta property="og:image" content="https://berlines.es/img/foto1.jpg">
+<meta name="theme-color" content="#E8B8A4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='8' fill='%23E4AF9B'/%3E%3Crect y='8' width='32' height='8' fill='%23DE6B96'/%3E%3Crect y='16' width='32' height='8' fill='%233C3A47'/%3E%3Crect y='24' width='32' height='8' fill='%23171F23'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Blog de berlines.es",
+  "url": "https://berlines.es/blog/",
+  "description": "Guías locales e historias de Berlín en español escritas por Carlos Maza.",
+  "inLanguage": "es",
+  "author": { "@type": "Person", "name": "Carlos Maza" }
+}
+</script>
 </head>
 <body>
 
-<!-- ═══ NAV ══════════════════════════════════════════════════════════ -->
-<nav>
-    <a href="/" class="nav-brand">Berlin <span>Joven</span>©</a>
-    <div class="nav-right">
-        <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-        <a href="/" class="nav-back">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-            Volver a los tours
-        </a>
-    </div>
-</nav>
+<header class="bar">
+  <a href="../index.html" class="brand">berlines<span>.es</span></a>
+  <a href="../index.html" class="bar-link">← Tours</a>
+  <a href="../mapa.html" class="bar-link hide-sm">Mapa</a>
+  <span></span>
+  <a class="bar-cta" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Vengo%20de%20tu%20blog%20y%20quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">
+    <img src="../img/carlos-avatar.jpg" alt="Carlos Maza">
+    <span class="full">Vamos a construir el tuyo →</span>
+    <span class="short">Tu Berlín →</span>
+  </a>
+</header>
 
-<!-- Mobile nav drawer -->
-<div class="nav-mobile-links" id="navMobileLinks">
-    <a href="/">Inicio</a>
-    <a href="/#tours">Tours</a>
-    <a href="/#itinerario">Planifica</a>
-    <a href="/#opiniones">Opiniones</a>
-    <a href="/#contacto">Contacto</a>
-</div>
-
-<!-- ═══ HERO + FILTER BAR ════════════════════════════════════════════ -->
-<div id="blogHero">
-    <div class="blog-hero">
-        <div class="blog-tag">Blog</div>
-        <h1>Berlín,<br>sin filtros.</h1>
-        <p>Historia, curiosidades y los rincones que no salen en las guías. Escritos desde las calles.</p>
-    </div>
-
-    <div class="filter-bar">
-        <button class="filter-btn active" data-cat="todos"       onclick="filterPosts('todos',this)">Todos</button>
-        <button class="filter-btn"        data-cat="historia"    onclick="filterPosts('historia',this)">Historia</button>
-        <button class="filter-btn"        data-cat="naturaleza"  onclick="filterPosts('naturaleza',this)">Naturaleza</button>
-        <button class="filter-btn"        data-cat="gastronomia" onclick="filterPosts('gastronomia',this)">Gastronomía</button>
-        <button class="filter-btn"        data-cat="guias"       onclick="filterPosts('guias',this)">Guías prácticas</button>
-    </div>
-</div>
-
-<!-- ═══ POSTS GRID ════════════════════════════════════════════════════ -->
-<section class="posts-section" id="postsSection">
-    <div class="posts-grid fade-up" id="postsGrid"></div>
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <div class="blog-kicker">Blog · berlines.es · 10 guías locales</div>
+    <h1>Berlín, sin filtros.</h1>
+    <p>Guías prácticas, historia real, cerveza, comida barata, naturaleza y arquitectura explicadas desde la calle. Todo conectado con mi <a href="../mapa.html">mapa interactivo de Berlín</a>.</p>
+  </div>
 </section>
 
-<!-- ═══ FULL POST VIEW ═══════════════════════════════════════════════ -->
-<div class="post-view" id="postView">
-    <button class="post-view-back" onclick="closePost()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        Volver al blog
-    </button>
-    <div id="postContent"></div>
+<div class="filter-bar" role="toolbar" aria-label="Categorías del blog">
+  <button class="filter-btn active" data-cat="todos" type="button">Todos (10)</button>
+  <button class="filter-btn" data-cat="guias" type="button">Guías prácticas</button>
+  <button class="filter-btn" data-cat="historia" type="button">Historia</button>
+  <button class="filter-btn" data-cat="gastronomia" type="button">Gastronomía y cerveza</button>
+  <button class="filter-btn" data-cat="naturaleza" type="button">Naturaleza</button>
+  <button class="filter-btn" data-cat="arquitectura" type="button">Arquitectura y calle</button>
 </div>
 
-<!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+<main class="posts-section">
+  <div class="posts-grid" id="postsGrid">
+
+    <a class="post-card" href="que-ver-en-berlin-en-3-dias.html" data-cat="guias">
+      <div class="post-thumb"><img src="../img/foto1.jpg" alt="Puerta de Brandeburgo y centro de Berlín" loading="lazy" style="object-position:50% 35%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Guías prácticas</div>
+        <h2 class="post-title">Qué ver en Berlín en 3 días: ruta realista barrio por barrio</h2>
+        <p class="post-excerpt">Itinerario sin carreras pensado por un guía que vive aquí: centro histórico, Muro y Kreuzberg, más memoria histórica o Potsdam.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">6 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="visitar-sachsenhausen-desde-berlin.html" data-cat="historia">
+      <div class="post-thumb sober-img"><img src="../img/tours-abril-2025/sh1.webp" alt="Memorial y Museo de Sachsenhausen en Oranienburg" loading="lazy" style="object-position:50% 45%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Historia · Memoria</div>
+        <h2 class="post-title">Visitar Sachsenhausen desde Berlín: tren, horarios y cómo prepararte</h2>
+        <p class="post-excerpt">Guía práctica y respetuosa para llegar en S1 o regional con billete zona ABC, qué ver en el memorial y cuánto tiempo dedicar.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">5 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="excursion-a-potsdam-desde-berlin.html" data-cat="guias">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/pt1.webp" alt="Palacio y jardines de Sanssouci en Potsdam" loading="lazy" style="object-position:50% 40%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Guías prácticas · Excursiones</div>
+        <h2 class="post-title">Excursión a Potsdam desde Berlín: Sanssouci, Cecilienhof y tren ABC</h2>
+        <p class="post-excerpt">Cómo ir en 30 minutos con el RE1 o S7 y recorrer en un día Sanssouci, Neues Palais, Barrio Holandés y el Puente de los Espías.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">5 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="que-es-un-spati-en-berlin.html" data-cat="gastronomia">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/bt1.webp" alt="Ambiente cervecero y Spätis en Berlín" loading="lazy"></div>
+      <div class="post-body">
+        <div class="post-cat">Gastronomía y cerveza</div>
+        <h2 class="post-title">Qué es un Späti en Berlín: cultura, precios, domingos y mapa</h2>
+        <p class="post-excerpt">Por qué los Spätis son el salón de estar de Berlín, cómo funciona el Pfand, la cerveza callejera (Wegbier) y el mapa de +1.250 Spätis.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">5 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="muro-de-berlin-donde-verlo-hoy.html" data-cat="historia">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/muro1.webp" alt="Restos originales del Muro de Berlín en Bernauer Straße" loading="lazy"></div>
+      <div class="post-body">
+        <div class="post-cat">Historia · Guerra Fría</div>
+        <h2 class="post-title">Muro de Berlín hoy: 6 lugares reales donde verlo (más allá de East Side Gallery)</h2>
+        <p class="post-excerpt">Bernauer Straße, las estaciones fantasma de Nordbahnhof, el Tränenpalast, Niederkirchnerstraße, Checkpoint Charlie y East Side Gallery.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">6 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="kreuzberg-berlin-alternativo.html" data-cat="arquitectura">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/alt4.webp" alt="Arte urbano y grafiti en Kreuzberg, Berlín" loading="lazy" style="object-position:50% 35%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Arquitectura y calle</div>
+        <h2 class="post-title">Kreuzberg y el Berlín alternativo: street art, okupas y bares reales</h2>
+        <p class="post-excerpt">Cómo leer el street art (1UP, Paradox, Astronaut), la historia okupa de SO36, Admiralbrücke, RAW-Gelände y los bares donde voy de verdad.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">6 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="cerveza-en-berlin-guia-local.html" data-cat="gastronomia">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/augustiner.webp" alt="Botella de cerveza Augustiner en Berlín" loading="lazy" style="object-position:center 85%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Gastronomía y cerveza</div>
+        <h2 class="post-title">Cerveza en Berlín: biergartens, Augustiner y microcervecerías</h2>
+        <p class="post-excerpt">Por qué Augustiner (8.8/10) reina en los Spätis, qué es la Berliner Weisse y 5 lugares reales: Prater, Eschenbräu, BRLO y Lemke.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">5 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="donde-comer-barato-en-berlin.html" data-cat="gastronomia">
+      <div class="post-thumb"><img src="../img/cerveza-web.jpg" alt="Comida y tabernas locales en Berlín" loading="lazy" style="object-position:50% 40%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Gastronomía y cerveza</div>
+        <h2 class="post-title">Dónde comer barato y bien en Berlín: Currywurst, Döner, falafel y cocina alemana</h2>
+        <p class="post-excerpt">Sin trampas turísticas: Konnopke's, Curry 36, Rüyam, Imren, Azzam, Maroush, Fleischerei Domke, Scheers Schnitzel y Max und Moritz.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">6 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="berlin-verde-canales-parques-kayak.html" data-cat="naturaleza">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/kayak1.webp" alt="Canales y kayak en Berlín" loading="lazy" style="object-position:50% 70%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Naturaleza</div>
+        <h2 class="post-title">Berlín verde y desde el agua: canales, bosques, lagos y naturaleza</h2>
+        <p class="post-excerpt">Landwehrkanal, Tiergarten, Tempelhofer Feld, Grunewald, Schlachtensee, Pfaueninsel y Neu-Venedig: más de un tercio de la ciudad es verde.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">5 min · Leer →</span></div>
+      </div>
+    </a>
+
+    <a class="post-card" href="arquitectura-de-berlin-en-6-capas.html" data-cat="arquitectura">
+      <div class="post-thumb"><img src="../img/tours-abril-2025/1d2.webp" alt="Capas arquitectónicas de Berlín" loading="lazy" style="object-position:50% 40%;"></div>
+      <div class="post-body">
+        <div class="post-cat">Arquitectura y calle</div>
+        <h2 class="post-title">Arquitectura de Berlín en 6 capas: de Prusia a la Bauhaus y el brutalismo</h2>
+        <p class="post-excerpt">Aprende a leer la ciudad caminando: Prusia, Imperio, Bauhaus UNESCO, arquitectura del nazismo, RDA y brutalismo radical.</p>
+        <div class="post-meta"><span>Dic 2026</span><span class="post-read">7 min · Leer →</span></div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
 <footer>
-    <div class="footer-brand">Berlin <span>Joven</span>©</div>
-    <div class="footer-copy">© 2025 Berlin Joven · berlinjoven.com</div>
+  <nav class="foot" aria-label="Pie de página">
+    <a href="../index.html">Tours</a>
+    <a href="../mapa.html">Mapa de Berlín</a>
+    <a href="https://instagram.com/berlines.es" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://tiktok.com/@berlines.es" target="_blank" rel="noopener">TikTok</a>
+    <a href="../impressum.html">Impressum</a>
+    <a href="../datenschutz.html">Datenschutz</a>
+    <small>© 2026 berlines.es · Carlos Maza</small>
+  </nav>
 </footer>
 
-<!-- ═══ JAVASCRIPT ════════════════════════════════════════════════════ -->
 <script>
-// ════════════════════════════════════════════════════════════════════
-//  POSTS — Para añadir un post nuevo, copia uno de estos objetos
-//  y pégalo al principio del array. El más reciente va primero.
-// ════════════════════════════════════════════════════════════════════
-const POSTS = [
-    {
-        id: 'augustiner',
-        titulo: 'Augustiner: la cerveza que no necesita publicidad',
-        categoria: 'gastronomia',
-        fecha: 'Abril 2026',
-        lectura: '2 min',
-        imagen: '../img/tours-abril-2025/augustiner.webp',
-        imagenPos: 'center 88%',
-        extracto: 'Hay cervezas que intentan parecer clásicas. Y luego está la Augustiner. Casi 700 años de historia, sin publicidad, y la única que sirve desde barriles de madera en el Oktoberfest.',
-        contenido: `
-            <img src="../img/tours-abril-2025/augustiner.webp" alt="Augustiner" style="width:100%;border-radius:3px;margin-bottom:24px;opacity:0.9;">
-
-            <p>Hay cervezas que intentan parecer clásicas. Y luego está la Augustiner.</p>
-
-            <p>La cervecería más antigua e independiente de Múnich lleva elaborando desde <strong>1328</strong>, cuando unos monjes agustinos la fundaron dentro de su monasterio. Casi 700 años después, la botella rechoncha sigue igual, la etiqueta no ha cambiado en décadas, y siguen sin hacer publicidad.</p>
-
-            <p>En el Oktoberfest, son la <strong>única cervecería de las seis</strong> que sirve desde barriles de madera.</p>
-
-            <h2>El sabor</h2>
-            <p>Poca amargura, más bien dulce, buen cuerpo y un final afrutado que te sorprende. De las que se beben solas sin darte cuenta.</p>
-
-            <h2>Dónde encontrarla en Berlín</h2>
-            <p>En cualquier <strong>Späti</strong> de Berlín por unos <strong>2€</strong>. Para lo que es, imbatible.</p>
-
-            <blockquote>Nota: 8.8 / 10</blockquote>
-
-            <p>¿Quieres probarla conmigo? Los viernes hago el tour de la cerveza por Berlín — enlace en bio.</p>
-        `
-    },
-];
-
-// ════════════════════════════════════════════════════════════════════
-//  Renderizado — no hace falta tocar nada de aquí abajo
-// ════════════════════════════════════════════════════════════════════
-let currentFilter = 'todos';
-
-function renderPosts(filter) {
-    const grid = document.getElementById('postsGrid');
-    const filtered = filter === 'todos' ? POSTS : POSTS.filter(p => p.categoria === filter);
-
-    if (filtered.length === 0) {
-        grid.innerHTML = `<div style="padding:60px 32px;color:var(--text3);font-size:14px;grid-column:1/-1;">
-            Próximamente hay más artículos en esta categoría.
-        </div>`;
-        return;
-    }
-
-    grid.innerHTML = filtered.map(post => `
-        <div class="post-card" onclick="openPost('${post.id}')">
-            ${post.imagen ? `<div class="post-thumb"><img src="${post.imagen}" alt="${post.titulo}" loading="lazy" style="object-position:${post.imagenPos||'center'};"></div>` : ''}
-            <div class="post-cat">${post.categoria.toUpperCase()}</div>
-            <div class="post-title">${post.titulo}</div>
-            <p class="post-excerpt">${post.extracto}</p>
-            <div class="post-meta">
-                <span>${post.fecha}</span>
-                <span class="post-read">
-                    ${post.lectura} lectura
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </span>
-            </div>
-        </div>
-    `).join('');
+if (window.location.hash === '#augustiner') {
+  window.location.replace('cerveza-en-berlin-guia-local.html');
 }
-
-function filterPosts(cat, btn) {
-    currentFilter = cat;
+const cards = Array.from(document.querySelectorAll('.post-card'));
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    renderPosts(cat);
-}
-
-function openPost(id) {
-    const post = POSTS.find(p => p.id === id);
-    if (!post) return;
-
-    document.getElementById('postContent').innerHTML = `
-        <div class="post-view-cat">${post.categoria.toUpperCase()}</div>
-        <h1>${post.titulo}</h1>
-        <div class="post-view-meta">${post.fecha} &nbsp;·&nbsp; ${post.lectura} de lectura</div>
-        <div class="post-view-body">${post.contenido}</div>
-    `;
-
-    document.getElementById('postsSection').classList.add('hidden');
-    document.getElementById('blogHero').style.display = 'none';
-    document.getElementById('postView').classList.add('visible');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function closePost() {
-    document.getElementById('postView').classList.remove('visible');
-    document.getElementById('postsSection').classList.remove('hidden');
-    document.getElementById('blogHero').style.display = '';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// Init
-renderPosts('todos');
-
-// ════════════════════════════════════════════════════════════════════
-//  NEW UI ENHANCEMENTS
-// ════════════════════════════════════════════════════════════════════
-
-document.documentElement.classList.add('js-ready');
-
-// ── Hamburger (mobile) ─────────────────────────────────────────────
-(function() {
-    const hamburger    = document.getElementById('navHamburger');
-    const mobileLinks  = document.getElementById('navMobileLinks');
-    if (!hamburger || !mobileLinks) return;
-
-    hamburger.addEventListener('click', () => {
-        const isOpen = mobileLinks.classList.toggle('open');
-        hamburger.classList.toggle('open', isOpen);
-        hamburger.setAttribute('aria-expanded', String(isOpen));
-        hamburger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    const cat = btn.dataset.cat;
+    cards.forEach(c => {
+      c.style.display = (cat === 'todos' || c.dataset.cat === cat) ? '' : 'none';
     });
-
-    mobileLinks.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-            mobileLinks.classList.remove('open');
-            hamburger.classList.remove('open');
-            hamburger.setAttribute('aria-expanded', 'false');
-        });
-    });
-
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && mobileLinks.classList.contains('open')) {
-            mobileLinks.classList.remove('open');
-            hamburger.classList.remove('open');
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.focus();
-        }
-    });
-})();
-
-// ── IntersectionObserver: fade-up ─────────────────────────────────
-(function() {
-    const fadeEls = document.querySelectorAll('.fade-up');
-    const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                obs.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.08 });
-    fadeEls.forEach(el => obs.observe(el));
-})();
+  });
+});
 </script>
 </body>
 </html>
