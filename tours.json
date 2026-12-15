@@ -218,7 +218,8 @@
       "group": "Privado · hasta 30 personas",
       "blurb": "La Berlín industrial junto al Spree (antiguas fábricas AEG y WF) y el centro de documentación sobre el trabajo forzado nazi.",
       "note": "Fábricas gigantes fuera de las guías",
-      "hero": "",
+      "hero": "img/schoneweide.jpg",
+      "heroPos": "55% 42%",
       "monogram": "AEG · WF · SPREE",
       "ruta": []
     },
