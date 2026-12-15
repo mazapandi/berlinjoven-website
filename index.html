@@ -3,306 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bienvenido a mi Berlín · berlines.es</title>
-<meta name="description" content="Tours en Berlín en español con Carlos: de la superficie del río hasta lo profundo. Free tour, Potsdam, cerveza, Berlín Alternativo, el Muro, Sachsenhausen y rutas privadas.">
-<meta property="og:title" content="Bienvenido a mi Berlín · berlines.es">
-<meta property="og:description" content="Bienvenido a mi Berlín. Vamos a construir el tuyo. Tours en español con Carlos.">
-<meta property="og:url" content="https://berlines.es">
+<title>Bienvenido a mi Berlín | Tours en español con Carlos (berlines.es)</title>
+<meta name="description" content="Tours en español por Berlín directamente con Carlos Maza: free tour, Potsdam, cerveza, Berlín Alternativo, el Muro, Sachsenhausen, kayak y rutas privadas a medida.">
+<link rel="canonical" href="https://berlines.es/">
+<meta property="og:title" content="Bienvenido a mi Berlín | Tours en español con Carlos">
+<meta property="og:description" content="Recorridos a pie y en kayak por Berlín sin agencias ni guiones repetidos. Elige una ruta o escríbeme por WhatsApp y armamos la tuya.">
+<meta property="og:url" content="https://berlines.es/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://berlines.es/img/tours-abril-2025/kayak1.webp">
-<meta name="theme-color" content="#E8B8A4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='8' fill='%23E4AF9B'/%3E%3Crect y='8' width='32' height='8' fill='%23DE6B96'/%3E%3Crect y='16' width='32' height='8' fill='%233C3A47'/%3E%3Crect y='24' width='32' height='8' fill='%23171F23'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='8' fill='%23E5C6DC'/%3E%3Crect y='8' width='32' height='8' fill='%23EE9BB9'/%3E%3Crect y='16' width='32' height='8' fill='%2358526C'/%3E%3Crect y='24' width='32' height='8' fill='%232B3E49'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root {
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --grot: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --hand: "Kalam", cursive;
-  --line: 2px;
-  --bg: #EFE7DE;
-  --ink: #24222D;
-  --card-bg: #FAF6F0;
-  --card-ink: #24222D;
-  --accent: #C97860;
-  --amber: #E69A52;
-  --pink: #DE6B96;
-  --btn: #24222D;
-  --btn-text: #FAF6F0;
+  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --paper: #FFFFFF;
+  --soft: #F8F7F4;
+  --ink: #1C2128;
+  --muted: #5A6270;
+  --line: rgba(28, 33, 40, 0.10);
+  --brand: #1F6F5B;
+  --brand-hover: #175747;
+  --rose: #C8678B;
+  --warm: #D68942;
+  --radius: 16px;
+  --shadow: 0 10px 30px -12px rgba(24, 29, 38, 0.12);
+  --shadow-sm: 0 4px 14px -4px rgba(24, 29, 38, 0.08);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 58px; background: #171F23; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; background: #1B242B; }
 body {
-  font-family: var(--mono);
-  font-size: .95rem;
-  line-height: 1.5;
-  background: var(--bg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--ink);
-  overflow-x: clip; /* preserves position:sticky inside sections */
+  background: var(--paper);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-::selection { background: var(--amber); color: #171F23; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+button { font: inherit; }
+::selection { background: #F5D2D3; color: #1C2128; }
+:focus-visible { outline: 2.5px solid var(--brand); outline-offset: 2px; }
 
-/* ── Sticky top bar ── */
-.bar {
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* ── Clean Navigation Bar (WordPress editorial standard) ── */
+.site-header {
   position: sticky; top: 0; z-index: 40;
-  display: grid; grid-template-columns: auto 1fr auto auto; align-items: stretch;
-  background: var(--bar-bg, #E8B8A4);
-  color: var(--bar-ink, #24222D);
-  border-bottom: var(--line) solid currentColor;
-  min-height: 54px;
-  transition: background-color .3s ease, color .3s ease;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
-.bar > * { display: flex; align-items: center; }
+.nav-inner {
+  max-width: 1160px; margin: 0 auto; padding: 0 20px;
+  height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
 .brand {
-  padding: 0 15px;
-  font-family: var(--grot); font-weight: 900; font-size: 1.12rem; letter-spacing: -.015em;
-  text-decoration: none; border-right: var(--line) solid currentColor;
+  font-weight: 800; font-size: 1.25rem; letter-spacing: -.03em;
+  text-decoration: none; color: var(--ink);
 }
-.brand span { color: var(--bar-accent, #8F4232); }
-.depth {
-  padding: 0 12px; font-size: .76rem; text-transform: uppercase; letter-spacing: .06em;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; gap: .45em;
+.brand span { color: var(--rose); }
+.nav-links {
+  display: flex; align-items: center; gap: 26px; list-style: none;
 }
-.depth b { font-weight: 600; }
-.nav-map {
-  padding: 0 13px; font-size: .76rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
-  text-decoration: none; border-left: var(--line) solid currentColor;
+.nav-links a {
+  text-decoration: none; font-size: .92rem; font-weight: 500; color: var(--muted);
+  transition: color .15s ease;
 }
-.nav-map:hover { background: var(--bar-ink, #24222D); color: var(--bar-bg, #EFE7DE); }
-.bar-cta {
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--ink); color: #FFFFFF;
+  font-size: .88rem; font-weight: 600; text-decoration: none;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.nav-cta:hover { background: var(--brand); transform: translateY(-1px); }
+.nav-cta img {
+  width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+}
+
+/* ── Warm Human Hero ── */
+.hero-section {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F6 75%, #F8F7F4 100%);
+  padding: clamp(36px, 6vw, 72px) 0 clamp(32px, 5vw, 54px);
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px 56px; align-items: center;
+}
+.hero-copy h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800; line-height: 1.08; letter-spacing: -.035em;
+  color: var(--ink);
+}
+.hero-copy h1 span {
+  display: block; color: var(--rose); margin-top: 4px;
+}
+.hero-lead {
+  margin-top: 18px; max-width: 52ch;
+  font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.65; color: var(--muted);
+}
+.hero-actions {
+  margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 24px; border-radius: 10px;
+  background: var(--brand); color: #FFFFFF;
+  font-weight: 600; font-size: .96rem; text-decoration: none;
+  box-shadow: 0 6px 18px -6px rgba(31, 111, 91, 0.45);
+  transition: background-color .15s ease, transform .15s ease;
+}
+.btn-primary:hover { background: var(--brand-hover); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 22px; border-radius: 10px;
+  background: #FFFFFF; color: var(--ink);
+  border: 1px solid rgba(28, 33, 40, 0.16);
+  font-weight: 600; font-size: .96rem; text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.btn-secondary:hover { border-color: var(--ink); background: #F8F7F4; }
+
+.hero-notes {
+  margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+  list-style: none; font-size: .88rem; color: var(--muted);
+}
+.hero-notes li { position: relative; padding-left: 16px; }
+.hero-notes li::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--rose);
+}
+
+.hero-portrait {
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-portrait-frame {
+  width: 100%; max-width: 310px; aspect-ratio: 1 / 1;
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 22px 44px -18px rgba(28, 33, 40, 0.28);
+  border: 4px solid #FFFFFF;
+  background: #EFECE7;
+}
+.hero-portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+.hero-portrait figcaption {
+  margin-top: 12px; font-size: .85rem; color: var(--muted); text-align: center;
+}
+
+/* Quick chapter jump pills (clean, quiet, non-boxy) */
+.chapter-nav {
+  margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.chapter-nav-label {
+  font-size: .84rem; font-weight: 600; color: var(--muted); margin-right: 4px;
+}
+.chapter-link {
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 13px 5px 7px; margin: 6px 10px;
-  background: var(--amber); color: #171F23;
-  border: var(--line) solid #171F23; border-radius: 999px;
-  font-family: var(--grot); font-weight: 800; font-size: .84rem; letter-spacing: -.01em;
-  text-decoration: none; white-space: nowrap;
-  transition: transform .15s ease, background-color .15s ease;
+  padding: 7px 14px; border-radius: 999px;
+  background: #FFFFFF; border: 1px solid rgba(28, 33, 40, 0.12);
+  font-size: .86rem; font-weight: 500; color: var(--ink); text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
 }
-.bar-cta:hover { background: #F4B878; transform: translateY(-1px); }
-.bar-cta img {
-  width: 25px; height: 25px; border-radius: 50%; object-fit: cover;
-  border: 1.5px solid #171F23; flex-shrink: 0;
-}
-.bar-cta .short { display: none; }
+.chapter-link:hover { border-color: var(--rose); background: #FFF8FA; }
+.chapter-count { font-size: .78rem; color: var(--muted); }
 
-/* ── Compact Hero (flows straight into Level -1 with zero wasted gap) ── */
-.hero-surface {
-  background: linear-gradient(180deg, #E8B8A4 0%, #F1CEBA 65%, #EFE7DE 100%);
-  color: #24222D;
-  border-bottom: var(--line) solid #24222D;
-}
-.hero-inner {
-  max-width: 1260px; margin: 0 auto;
-  padding: clamp(20px, 3.6vw, 38px) 16px clamp(18px, 2.6vw, 26px);
-  display: grid; grid-template-columns: 1.25fr .85fr; gap: 18px 34px; align-items: end;
-}
-.guide-badge {
-  display: inline-flex; align-items: center; gap: 9px;
-  margin-bottom: 10px; padding: 4px 11px 4px 5px;
-  background: rgba(250, 246, 240, 0.82);
-  border: var(--line) solid #24222D; border-radius: 999px;
-  font-size: .76rem; font-weight: 600;
-}
-.guide-badge img {
-  width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
-  border: 1.5px solid #24222D;
-}
-.hero-surface h1 {
-  font-family: var(--grot); font-weight: 900; font-stretch: 80%;
-  font-size: clamp(2.4rem, 6.4vw, 5.2rem); line-height: .9;
-  letter-spacing: -.025em; text-transform: uppercase;
-}
-.hero-sub {
-  margin-top: 8px;
-  font-family: var(--grot); font-weight: 800; font-stretch: 90%;
-  font-size: clamp(1.2rem, 2.3vw, 1.85rem); line-height: 1.1;
-  color: #8F4232;
-}
-.hero-right {
-  display: flex; flex-direction: column; gap: 12px;
-  background: rgba(250, 246, 240, 0.88);
-  border: var(--line) solid #24222D;
-  padding: 16px;
-}
-.hero-right p { font-size: .88rem; line-height: 1.5; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.cta-primary {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 11px 15px; background: var(--amber); color: #171F23;
-  border: var(--line) solid #171F23;
-  font-family: var(--grot); font-weight: 900; font-size: .92rem; letter-spacing: .01em;
-  text-decoration: none; text-transform: uppercase; flex: 1 1 200px;
-}
-.cta-primary:hover { background: #F4B878; }
-.cta-secondary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 11px 14px; background: #24222D; color: #FAF6F0;
-  border: var(--line) solid #24222D;
-  font-family: var(--mono); font-weight: 600; font-size: .8rem; text-transform: uppercase;
-  text-decoration: none; letter-spacing: .04em;
-}
-.cta-secondary:hover { background: #3C3A47; }
-
-/* ── 4-Level Quick Jump Index ── */
-.levels-index {
-  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
-  background: #EFE7DE; color: #24222D;
-  border-top: var(--line) solid #24222D;
-}
-.levels-index li { border-right: var(--line) solid #24222D; }
-.levels-index li:last-child { border-right: 0; }
-.levels-index a {
-  display: grid; grid-template-columns: auto 1fr; gap: 1px 10px;
-  padding: 10px 14px; text-decoration: none; height: 100%;
-  transition: background-color .15s ease, color .15s ease;
-}
-.levels-index .n {
-  font-family: var(--grot); font-weight: 900; font-stretch: 72%;
-  font-size: 1.95rem; line-height: .95; grid-row: span 2;
-}
-.levels-index .nm { font-weight: 600; font-size: .82rem; align-self: end; }
-.levels-index .ct { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; opacity: .76; }
-.levels-index a:hover { background: #24222D; color: #FAF6F0; }
-
-/* ── Level Sections (tight vertical rhythm + combined sticky scene & overlapping cards) ── */
+/* ── Illustrated Berlin Chapters (Levels 1-4) ── */
 .level {
   position: relative;
-  background: var(--bg); color: var(--ink);
-  border-bottom: var(--line) solid currentColor;
-  padding-bottom: clamp(28px, 4vw, 44px);
+  background: var(--lvl-bg, #F8F7F4);
+  color: var(--lvl-ink, #1C2128);
+  padding-bottom: clamp(48px, 7vw, 84px);
 }
-.level[data-level="1"] { border-bottom: 0; padding-bottom: clamp(18px, 2.5vw, 28px); }
-.level[data-level="4"] { border-bottom: 0; }
-
 .level-head {
-  position: relative; z-index: 3;
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-  gap: 10px 24px;
-  padding: clamp(22px, 3.2vw, 36px) 16px 14px;
-  max-width: 1260px; margin: 0 auto;
+  max-width: 1160px; margin: 0 auto;
+  padding: clamp(34px, 5vw, 56px) 20px clamp(18px, 3vw, 26px);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px;
 }
-.level-head-main { display: flex; align-items: flex-end; gap: 14px; }
-.level-num {
-  font-family: var(--grot); font-weight: 900; font-stretch: 64%;
-  font-size: clamp(3.4rem, 7.5vw, 6.2rem); line-height: .82; letter-spacing: -.03em;
+.level-head h2 {
+  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+  font-weight: 800; line-height: 1.15; letter-spacing: -.025em;
 }
-.level-title .kicker {
-  display: block; font-size: .74rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .08em; opacity: .82;
-}
-.level-title h2 {
-  font-family: var(--grot); font-weight: 900; font-stretch: 84%;
-  font-size: clamp(1.55rem, 3.4vw, 2.75rem); line-height: .96;
-  text-transform: uppercase; margin-top: 3px;
-}
-.level-intro {
-  max-width: 48ch; padding: 10px 13px;
-  background: var(--card-bg); color: var(--card-ink);
-  border: var(--line) solid var(--ink);
-  font-size: .84rem; line-height: 1.48;
+.level-head p {
+  max-width: 52ch; font-size: .98rem; line-height: 1.6;
+  color: var(--lvl-muted, #5A6270);
 }
 
-/* Sticky pixel-art scene sits right behind/above the overlapping tour cards! */
+/* Pastel Pixel-Art Scenic Strips */
 .scene-stage {
-  position: sticky; top: 54px; z-index: 1;
-  width: 100%; overflow: hidden; line-height: 0;
-  border-top: var(--line) solid currentColor;
-  border-bottom: var(--line) solid currentColor;
-  pointer-events: none;
-}
-.pipe-bridge {
-  width: 100%; overflow: hidden; line-height: 0;
-  position: relative; z-index: 3;
+  position: sticky; top: 66px; z-index: 1;
+  width: 100%; overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .scene-canvas {
   display: block; width: 100%;
   height: clamp(190px, 34vh, 330px);
   object-fit: cover; object-position: center bottom;
-  image-rendering: -moz-crisp-edges;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+.pipe-bridge {
+  width: 100%; overflow: hidden; background: #58526C;
+}
 .pipe-bridge .scene-canvas {
-  height: clamp(64px, 10vw, 128px);
+  height: clamp(64px, 9.5vw, 120px);
   object-fit: fill;
 }
 
-/* Cards container overlaps subtly over the bottom of the illustrated scene */
+/* Cards Stage gently overlaps bottom of pixel-art strip */
 .cards-stage {
   position: relative; z-index: 2;
-  max-width: 1260px; margin: 0 auto;
-  padding: 0 16px;
+  max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
 .level.has-scene .cards-stage {
-  margin-top: clamp(-52px, -4.5vw, -22px);
+  margin-top: clamp(-46px, -4vw, -20px);
 }
 
-/* ── Mobile Horizontal Swipe Indicator Bar (hidden on desktop) ── */
-.swipe-bar {
-  display: none;
-  align-items: center; justify-content: space-between; gap: 10px;
-  margin-bottom: 10px; padding: 7px 11px;
-  background: var(--card-bg); color: var(--card-ink);
-  border: var(--line) solid var(--ink);
-  font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
-}
-.swipe-hint { display: inline-flex; align-items: center; gap: 6px; }
-.swipe-dots { display: inline-flex; align-items: center; gap: 5px; }
-.swipe-dot {
-  appearance: none; -webkit-appearance: none;
-  width: 7px; height: 7px; border-radius: 50%;
-  border: 1.5px solid currentColor; background: transparent;
-  color: inherit; padding: 0; cursor: pointer;
-}
-.swipe-dot.active { background: currentColor; transform: scale(1.2); }
-.swipe-arrows { display: inline-flex; gap: 4px; }
-.swipe-arrow {
-  appearance: none; -webkit-appearance: none; font: inherit; cursor: pointer;
-  width: 26px; height: 24px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: transparent; color: currentColor;
-  border: 1.5px solid currentColor; font-weight: 900; font-size: .85rem; line-height: 1;
-}
-
-/* Mobile side overlay arrows on the card rail (hidden on desktop) */
-.rail-wrap { position: relative; }
-.rail-arrow {
-  display: none;
-  appearance: none; -webkit-appearance: none;
-  position: absolute; top: 44%; transform: translateY(-50%); z-index: 6;
-  width: 34px; height: 50px; border-radius: 999px;
-  align-items: center; justify-content: center;
-  background: rgba(110, 110, 118, 0.38);
-  color: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  font-family: var(--grot); font-size: 1.5rem; font-weight: 800; line-height: 1;
-  cursor: pointer;
-  transition: opacity .2s ease, background-color .15s ease;
-}
-.rail-arrow.prev { left: 6px; }
-.rail-arrow.next { right: 6px; }
-.rail-arrow.is-hidden { opacity: 0; pointer-events: none; }
-.rail-arrow:active { background: rgba(60, 60, 68, 0.62); }
-
-/* ── Compact Desktop Tour Grids (3+2 for Level 1, 3 across for 2 & 4, 2 centered for Level 3) ── */
+/* Desktop Grids */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
 }
 .grid.count-2 {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 840px; margin: 0 auto;
+  grid-template-columns: repeat(2, 1fr); max-width: 780px; margin: 0 auto;
 }
-/* Clean 3+2 visual balance on Level 1 (5 tours) */
 @media (min-width: 761px) {
-  .grid.count-5 {
-    grid-template-columns: repeat(6, 1fr);
-  }
+  .grid.count-5 { grid-template-columns: repeat(6, 1fr); }
   .grid.count-5 .card:nth-child(1) { grid-column: 1 / 3; }
   .grid.count-5 .card:nth-child(2) { grid-column: 3 / 5; }
   .grid.count-5 .card:nth-child(3) { grid-column: 5 / 7; }
@@ -310,258 +239,503 @@ a { color: inherit; }
   .grid.count-5 .card:nth-child(5) { grid-column: 4 / 6; }
 }
 
+/* Service-as-Product Tour Card (Clean, airy WordPress standard) */
 .card {
   display: flex; flex-direction: column;
-  background: var(--card-bg); color: var(--card-ink);
-  border: var(--line) solid var(--ink);
+  background: var(--card-bg, #FFFFFF);
+  color: var(--card-ink, #1C2128);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(28, 33, 40, 0.08);
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.hero {
-  width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
-  border-bottom: var(--line) solid var(--ink);
-  background: #24222D;
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px -14px rgba(24, 29, 38, 0.22);
 }
-.level.sober .hero { filter: grayscale(1) contrast(1.06); }
-.level.sober .level-intro {
-  background: transparent; color: var(--ink);
-  border: 0; border-left: 3px solid var(--ink);
-  padding: 2px 0 2px 14px;
+.level.sober .card {
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
 }
 
-/* Clean architectural typographic plate for tours without photos yet */
+.card-media {
+  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  overflow: hidden; background: #2A323A;
+}
+.card-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .35s ease;
+}
+.card:hover .card-media img { transform: scale(1.03); }
+.level.sober .card-media img { filter: grayscale(1) contrast(1.05); }
+
+.card-tag {
+  position: absolute; top: 12px; left: 12px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92); color: #1C2128;
+  font-size: .75rem; font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.level.sober .card-tag {
+  background: rgba(36, 39, 42, 0.88); color: #EAE9E4;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .plate {
-  width: 100%; aspect-ratio: 16 / 10;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 14px;
-  background:
-    repeating-linear-gradient(90deg, rgba(230, 154, 82, 0.06) 0 1px, transparent 1px 22px),
-    linear-gradient(160deg, #1F2D33 0%, #141C20 100%);
-  color: #F2EAE0;
-  border-bottom: var(--line) solid var(--ink);
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+  background: linear-gradient(145deg, #35515E 0%, #243742 100%);
+  color: #F4F6F7;
 }
-.plate-tag { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: #E69A52; }
-.plate-title {
-  font-family: var(--grot); font-weight: 900; font-stretch: 82%;
-  font-size: 1.65rem; line-height: .95; text-transform: uppercase;
-}
-.plate-sub { font-size: .72rem; opacity: .72; letter-spacing: .06em; }
+.plate-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
+.plate-sub { font-size: .85rem; opacity: .78; margin-top: 2px; }
 
-.card-body { display: flex; flex-direction: column; flex: 1; padding: 13px 13px 12px; }
+.card-body {
+  display: flex; flex-direction: column; flex: 1;
+  padding: 18px 20px 20px;
+}
 .card h3 {
-  font-family: var(--grot); font-weight: 900; font-stretch: 85%;
-  font-size: 1.32rem; line-height: 1.04; text-transform: uppercase; letter-spacing: -.005em;
+  font-size: 1.2rem; font-weight: 700; line-height: 1.25; letter-spacing: -.015em;
 }
-.hand-note {
-  margin-top: 5px;
-  font-family: var(--hand); font-weight: 700; font-size: 1.02rem; line-height: 1.2;
-  color: var(--note-ink, #8F4232);
-  transform: rotate(-0.7deg); transform-origin: left center;
+.card-meta {
+  margin-top: 6px; font-size: .84rem; font-weight: 500;
+  color: #636B78;
 }
-.facts {
-  display: grid; grid-template-columns: 1fr 1fr; margin: 10px 0 0;
-  border-top: 1px solid currentColor; border-left: 1px solid currentColor;
+.level.sober .card-meta { color: #B4B8B3; }
+.card-blurb {
+  margin-top: 12px; font-size: .92rem; line-height: 1.58;
+  color: #3E4552;
 }
-.facts div {
-  padding: 5px 8px;
-  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+.level.sober .card-blurb { color: #D4D6D1; }
+.card-note {
+  margin-top: 10px; font-size: .85rem; font-style: italic;
+  color: #845A52;
 }
-.facts .wide, .facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.facts dt { font-size: .62rem; text-transform: uppercase; letter-spacing: .09em; opacity: .72; }
-.facts dd { font-weight: 600; font-size: .82rem; font-variant-numeric: tabular-nums; }
-.blurb { margin-top: 10px; font-size: .83rem; line-height: 1.48; }
 
-.ruta { margin-top: 10px; border: 1px solid currentColor; }
-.ruta summary {
-  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
-  padding: 7px 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .76rem;
+.card-spacer { flex: 1; min-height: 16px; }
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 14px; border-top: 1px solid rgba(28, 33, 40, 0.08);
 }
-.ruta summary::-webkit-details-marker { display: none; }
-.ruta summary::after { content: "+"; font-size: 1.1rem; line-height: 1; }
-.ruta[open] summary::after { content: "−"; }
-.ruta[open] summary { border-bottom: 1px solid currentColor; }
-.ruta ol { list-style: none; counter-reset: stop; padding: 10px 10px 4px; }
-.ruta li { counter-increment: stop; position: relative; padding: 0 0 10px 36px; font-size: .8rem; }
-.ruta li::before {
-  content: counter(stop, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 24px;
-  font-weight: 600; font-size: .72rem; text-align: center;
-  border: 1px solid currentColor; background: var(--card-bg); z-index: 1; line-height: 1.5;
+.level.sober .card-footer { border-top-color: rgba(255, 255, 255, 0.10); }
+.card-price {
+  font-size: .96rem; font-weight: 700; color: var(--card-ink, #1C2128);
+  line-height: 1.25;
 }
-.ruta li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 1.2em; bottom: 0; border-left: 1px solid currentColor; }
-.ruta .stop { display: block; font-weight: 600; }
-.ruta .note { display: block; font-size: .78rem; opacity: .85; }
+.card-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 9px 16px; border-radius: 9px;
+  background: var(--btn-bg, #1C2128); color: var(--btn-ink, #FFFFFF);
+  font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.card-btn:hover { background: var(--btn-hover, #1F6F5B); color: #FFFFFF; }
+.level.sober .card-btn { background: #EAE9E4; color: #1C2128; }
+.level.sober .card-btn:hover { background: #FFFFFF; color: #1C2128; }
 
-.spacer { flex: 1; min-height: 12px; }
-.btn {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  padding: 10px 12px;
-  background: var(--btn); color: var(--btn-text);
-  border: var(--line) solid var(--card-ink);
-  font-family: var(--mono); font-weight: 600; font-size: .86rem;
-  text-transform: uppercase; letter-spacing: .04em; text-decoration: none;
-  transition: background-color .15s ease, color .15s ease;
+/* ── Mobile Carousel Controls (centered snap + translucent grey side arrows) ── */
+.rail-wrap { position: relative; }
+.rail-arrow {
+  display: none;
+  appearance: none; -webkit-appearance: none;
+  position: absolute; top: 44%; transform: translateY(-50%); z-index: 6;
+  width: 34px; height: 50px; border-radius: 999px;
+  align-items: center; justify-content: center;
+  background: rgba(110, 112, 122, 0.38);
+  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  font-size: 1.5rem; font-weight: 700; line-height: 1;
+  cursor: pointer; transition: opacity .2s ease;
 }
-.btn::after { content: "→"; font-size: 1.1rem; transition: transform .15s ease; }
-.btn:hover::after { transform: translateX(4px); }
-.btn:hover { background: var(--btn-hover, var(--card-ink)); color: var(--btn-hover-text, var(--card-bg)); }
+.rail-arrow.prev { left: 6px; }
+.rail-arrow.next { right: 6px; }
+.rail-arrow.is-hidden { opacity: 0; pointer-events: none; }
 
-/* ── Closing Section ── */
-.end { background: #171F23; color: #F2EAE0; border-top: var(--line) solid rgba(242,234,224,.18); }
-.end-cta {
-  max-width: 1260px; margin: 0 auto;
-  padding: clamp(38px, 6vw, 68px) 16px;
-  display: grid; grid-template-columns: auto 1fr; gap: 20px 32px; align-items: center;
+.mobile-dots {
+  display: none; align-items: center; justify-content: center; gap: 7px;
+  margin-top: 14px;
 }
-.end-avatar {
-  width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-  border: 3px solid var(--amber);
+.mobile-dot {
+  appearance: none; -webkit-appearance: none;
+  width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0;
+  background: currentColor; opacity: .28; cursor: pointer;
+  transition: opacity .15s ease, transform .15s ease;
 }
-.end-copy { display: grid; gap: 12px; justify-items: start; }
-.end-copy .eyebrow { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); }
-.end-copy h2 {
-  font-family: var(--grot); font-weight: 900; font-stretch: 80%;
-  font-size: clamp(1.9rem, 4.8vw, 3.8rem); line-height: .94;
-  text-transform: uppercase; max-width: 17ch;
-}
-.end-copy p { max-width: 54ch; font-size: .92rem; color: #D4DCE0; }
-.end-copy .btn {
-  --btn: #E69A52; --btn-text: #171F23; --card-ink: #E69A52;
-  --btn-hover: #F4B878; --btn-hover-text: #171F23;
-  min-width: min(100%, 340px); padding: 13px 16px; font-size: .95rem;
-}
-.foot {
-  border-top: var(--line) solid rgba(242, 234, 224, 0.22);
-  display: flex; flex-wrap: wrap;
-}
-.foot > * { padding: 13px 16px; border-right: var(--line) solid rgba(242, 234, 224, 0.22); }
-.foot a { text-decoration: none; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
-.foot a:hover { background: #F2EAE0; color: #171F23; }
-.foot small { font-size: .74rem; color: #A6B4BA; flex: 1; border-right: 0; }
+.mobile-dot.active { opacity: .9; transform: scale(1.25); }
 
-.status { max-width: 1260px; margin: 0 auto; padding: 40px 16px; font-size: .96rem; }
+/* ── Free Map Feature Block ── */
+.map-section {
+  background: #FFFFFF; padding: clamp(56px, 8vw, 96px) 0;
+  border-top: 1px solid var(--line);
+}
+.map-card {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px 48px; align-items: center;
+  background: #F6F8F7; border: 1px solid rgba(31, 111, 91, 0.14);
+  border-radius: 22px; padding: clamp(26px, 4.5vw, 48px);
+}
+.map-card h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  font-weight: 800; line-height: 1.15; letter-spacing: -.025em;
+}
+.map-card p { margin-top: 14px; color: var(--muted); font-size: .98rem; line-height: 1.65; }
+.map-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px;
+}
+.map-stat {
+  background: #FFFFFF; border-radius: 12px; padding: 14px;
+  border: 1px solid var(--line);
+}
+.map-stat strong { display: block; font-size: 1.35rem; font-weight: 800; color: var(--brand); }
+.map-stat span { font-size: .82rem; color: var(--muted); }
+.map-preview {
+  border-radius: 16px; overflow: hidden; background: #FFFFFF;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  padding: 20px;
+}
+.map-preview-list { list-style: none; display: grid; gap: 10px; font-size: .9rem; }
+.map-preview-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: 10px; background: #F8F7F4;
+}
+.map-preview-list span { font-weight: 600; color: var(--ink); }
+.map-preview-list small { font-size: .82rem; color: var(--muted); }
 
-/* ── Tablet & Mobile: Vertical levels + Horizontal swipeable tour rail per level! ── */
-@media (max-width: 960px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .levels-index { grid-template-columns: repeat(2, 1fr); }
-  .levels-index li:nth-child(2) { border-right: 0; }
-  .levels-index li:nth-child(1), .levels-index li:nth-child(2) { border-bottom: var(--line) solid #24222D; }
+/* ── About Carlos ("Hola, soy Carlos") ── */
+.about-section {
+  background: #FAF8F5; padding: clamp(56px, 8vw, 96px) 0;
+  border-top: 1px solid var(--line);
+}
+.about-grid {
+  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px 56px; align-items: center;
+}
+.about-photo {
+  border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow); aspect-ratio: 4 / 3;
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.about-copy h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+  font-weight: 800; line-height: 1.14; letter-spacing: -.025em;
+}
+.about-copy p {
+  margin-top: 16px; color: #3E4552; font-size: .98rem; line-height: 1.7;
+}
+
+/* ── How Booking Works (3 clear steps) ── */
+.steps-section {
+  background: #FFFFFF; padding: clamp(52px, 7vw, 84px) 0;
+  border-top: 1px solid var(--line);
+}
+.section-intro { max-width: 58ch; margin-bottom: 32px; }
+.section-intro h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  font-weight: 800; line-height: 1.15; letter-spacing: -.025em;
+}
+.section-intro p { margin-top: 10px; color: var(--muted); font-size: .98rem; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step-card {
+  background: #F8F7F4; border-radius: 16px; padding: 24px;
+  border: 1px solid var(--line);
+}
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: #FFFFFF;
+  font-size: .88rem; font-weight: 700; margin-bottom: 14px;
+}
+.step-card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+.step-card p { font-size: .92rem; color: var(--muted); line-height: 1.6; }
+
+/* ── Practical FAQ ── */
+.faq-section {
+  background: #F8F7F4; padding: clamp(52px, 7vw, 84px) 0;
+  border-top: 1px solid var(--line);
+}
+.faq-list { max-width: 780px; display: grid; gap: 12px; }
+.faq-list details {
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px;
+  padding: 0 20px;
+}
+.faq-list summary {
+  cursor: pointer; list-style: none; padding: 18px 0;
+  font-weight: 600; font-size: .98rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; font-size: 1.25rem; color: var(--muted); font-weight: 500; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p {
+  padding-bottom: 18px; font-size: .94rem; color: var(--muted); line-height: 1.65;
+}
+
+/* ── Closing CTA & Footer ── */
+.site-footer {
+  background: #1B242B; color: #E8EDF0;
+}
+.closing-cta {
+  max-width: 1160px; margin: 0 auto;
+  padding: clamp(48px, 7vw, 76px) 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px;
+}
+.closing-copy { max-width: 54ch; }
+.closing-copy h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 800; line-height: 1.12; letter-spacing: -.025em;
+}
+.closing-copy p { margin-top: 12px; color: #B8C5CD; font-size: .98rem; line-height: 1.65; }
+.closing-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 26px; border-radius: 12px;
+  background: #F4B97A; color: #1B242B;
+  font-weight: 700; font-size: .98rem; text-decoration: none;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.closing-btn:hover { background: #F9CC99; transform: translateY(-1px); }
+
+.foot-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.foot-inner {
+  max-width: 1160px; margin: 0 auto; padding: 22px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.foot-links a {
+  text-decoration: none; font-size: .86rem; color: #C5D0D7;
+}
+.foot-links a:hover { color: #FFFFFF; text-decoration: underline; }
+.foot-legal { font-size: .8rem; color: #95A5AE; }
+
+.status { max-width: 1160px; margin: 0 auto; padding: 48px 20px; color: var(--muted); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero-grid, .map-card, .about-grid, .steps-grid { grid-template-columns: 1fr; }
+  .hero-portrait { order: -1; align-items: flex-start; }
+  .hero-portrait-frame { max-width: 112px; border-radius: 999px; }
+  .hero-portrait figcaption { display: none; }
 }
 @media (max-width: 760px) {
-  .bar { grid-template-columns: auto 1fr auto; }
-  .brand { padding: 0 11px; font-size: 1rem; }
-  .depth { padding: 0 9px; font-size: .7rem; }
-  .depth span { display: none; }
-  .nav-map { display: none; }
-  .bar-cta { margin: 6px 8px; padding: 4px 10px 4px 5px; font-size: .78rem; }
-  .bar-cta .full { display: none; }
-  .bar-cta .short { display: inline; }
+  .nav-links { display: none; }
+  .nav-inner { height: 60px; }
 
-  .level-head { padding: 18px 14px 10px; }
-  .level-num { font-size: 3.4rem; }
-  .level-intro { width: 100%; font-size: .8rem; padding: 9px 11px; }
-
-  .level.has-scene .cards-stage { margin-top: -16px; padding: 0; }
+  .level-head { padding: 28px 18px 16px; }
+  .level.has-scene .cards-stage { margin-top: -18px; padding: 0; }
   .cards-stage { padding: 0; }
-  .swipe-bar { display: flex; margin: 0 14px 10px; }
 
   .rail-arrow { display: inline-flex; }
+  .mobile-dots { display: flex; }
 
-  /* Centered horizontal snap rail: active card jumps cleanly into the middle */
+  /* Centered mobile snap carousel */
   .grid, .grid.count-2, .grid.count-5 {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     gap: 14px;
-    padding: 0 0 6px;
+    padding: 4px 0 10px;
     scrollbar-width: none;
     max-width: none;
   }
   .grid::-webkit-scrollbar { display: none; }
   .card {
-    flex: 0 0 min(80vw, 310px);
-    max-width: 310px;
+    flex: 0 0 min(82vw, 316px);
+    max-width: 316px;
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }
-  .card:first-child { margin-left: calc((100vw - min(80vw, 310px)) / 2); }
-  .card:last-child { margin-right: calc((100vw - min(80vw, 310px)) / 2); }
+  .card:first-child { margin-left: calc((100vw - min(82vw, 316px)) / 2); }
+  .card:last-child { margin-right: calc((100vw - min(82vw, 316px)) / 2); }
 
-  .end-cta { grid-template-columns: 1fr; }
-  .end-avatar { width: 78px; height: 78px; }
+  .map-stats { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
 
-<header class="bar" id="bar">
-  <a class="brand" href="#top">berlines<span>.es</span></a>
-  <div class="depth" id="depth" aria-hidden="true"><b>Superficie</b><span>· Berlín</span></div>
-  <a class="nav-map" href="mapa.html">Mapa</a>
-  <a class="bar-cta" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">
-    <img src="img/carlos-avatar.jpg?v=2" alt="Carlos Maza">
-    <span class="full">Vamos a construir el tuyo →</span>
-    <span class="short">Tu Berlín →</span>
-  </a>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#top">berlines<span>.es</span></a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        <li><a href="#nivel-1">Tours</a></li>
+        <li><a href="mapa.html">Mapa de Berlín</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">
+      <img src="img/carlos-avatar.jpg?v=2" alt="">
+      <span>Escríbeme</span>
+    </a>
+  </div>
 </header>
 
 <main id="top">
-  <section class="hero-surface" aria-labelledby="intro-title">
-    <div class="hero-inner">
-      <div>
-        <div class="guide-badge">
-          <img src="img/carlos-avatar.jpg?v=2" alt="">
-          <span>Carlos Maza · Guía en Berlín desde hace más de 8 años</span>
+  <section class="hero-section" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="intro-title">Bienvenido a mi Berlín.<span>Vamos a construir el tuyo.</span></h1>
+          <p class="hero-lead">Soy Carlos, llevo más de ocho años viviendo aquí y enseño la ciudad a pie y en kayak sin intermediarios ni guiones repetidos. Empezamos en el río, bajamos a Kreuzberg y el Muro, y llegamos hasta las rutas privadas fuera de las guías.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+            <a class="btn-secondary" href="#nivel-1">Ver todos los tours</a>
+          </div>
+          <ul class="hero-notes">
+            <li>En español, directo conmigo</li>
+            <li>Tours abiertos y rutas privadas</li>
+            <li>Sin comisiones de plataformas</li>
+          </ul>
         </div>
-        <h1 id="intro-title">Bienvenido a mi Berlín.</h1>
-        <p class="hero-sub">Vamos a construir el tuyo.</p>
-      </div>
-      <div class="hero-right">
-        <p>Empezamos arriba, remando por el Spree, bajamos por la tubería rosa de Berlín hacia Kreuzberg y el Muro, y llegamos hasta las catacumbas de las rutas privadas.</p>
-        <div class="hero-actions">
-          <a class="cta-primary" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">
-            <span>Vamos a construir el tuyo</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a class="cta-secondary" href="#nivel-1">Bajar por los 4 niveles ↓</a>
-        </div>
-      </div>
-    </div>
 
-    <ol class="levels-index" id="levels-index" aria-label="Niveles de Berlín"></ol>
+        <figure class="hero-portrait">
+          <div class="hero-portrait-frame">
+            <img src="img/carlos-avatar.jpg?v=2" alt="Carlos Maza en Berlín">
+          </div>
+          <figcaption>Carlos Maza, tu guía local en Berlín</figcaption>
+        </figure>
+      </div>
+
+      <nav class="chapter-nav" id="chapter-nav" aria-label="Capas de Berlín">
+        <span class="chapter-nav-label">Ir directo a:</span>
+      </nav>
+    </div>
   </section>
 
   <div id="levels">
-    <p class="status" id="status">Cargando tours…</p>
+    <p class="status" id="status">Cargando los tours...</p>
   </div>
   <noscript>
-    <p class="status">Esta página necesita JavaScript para mostrar los tours. Escríbeme directamente por <a href="https://wa.me/4915567304172">WhatsApp</a>.</p>
+    <p class="status">Esta página necesita JavaScript para mostrar los tours. Puedes escribirme directamente por <a href="https://wa.me/4915567304172">WhatsApp</a>.</p>
   </noscript>
+
+  <section class="map-section" aria-labelledby="map-title">
+    <div class="wrap">
+      <div class="map-card">
+        <div>
+          <h2 id="map-title">Mi mapa de Berlín, gratis en tu móvil</h2>
+          <p>He ido guardando durante años los bares donde tomo algo, puestos de comida buena y barata, murales, parques y edificios de cada época de la ciudad. Lo tienes abierto sin registrarte para llevarlo encima durante tu viaje.</p>
+          <div class="map-stats">
+            <div class="map-stat"><strong>229</strong><span>sitios elegidos a mano</span></div>
+            <div class="map-stat"><strong>3 rutas</strong><span>para caminar a tu aire</span></div>
+            <div class="map-stat"><strong>+1.250</strong><span>Spätis en modo oculto</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="mapa.html">Abrir el mapa interactivo</a>
+            <a class="btn-secondary" href="blog/">Leer las guías del blog</a>
+          </div>
+        </div>
+        <div class="map-preview" aria-hidden="true">
+          <ul class="map-preview-list">
+            <li><span>Street art y barrios</span><small>46 puntos</small></li>
+            <li><span>Comida local y barata</span><small>40 sitios</small></li>
+            <li><span>Parques, canales y lagos</span><small>23 lugares</small></li>
+            <li><span>Arquitectura en 6 épocas</span><small>81 edificios</small></li>
+            <li><span>Bares y cervecerías</span><small>16 locales</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="sobre-mi" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="img/foto1.jpg" alt="Carlos guiando un grupo en el centro de Berlín" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <h2 id="about-title">Hola, soy Carlos</h2>
+          <p>Llegué a Berlín hace más de ocho años y me quedé porque en una misma esquina puedes ver un edificio prusiano, una marca de metralla de 1945, un grafiti pintado anoche y un canal lleno de cisnes. Vivo en Kreuzberg, me muevo en bici o en kayak por el Spree y conozco la ciudad a pie de calle, no solo desde los libros.</p>
+          <p>Empecé esta web para trabajar de forma más cercana y sin que una plataforma se quede una comisión por en medio. Si te apuntas a un tour abierto te cuento la ciudad con calma y sin prisas; si prefieres algo privado, hablamos antes por WhatsApp para saber qué te interesa y montamos la ruta alrededor de tu viaje.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="steps-title">Cómo reservar un tour conmigo</h2>
+        <p>Sin formularios largos ni cuentas que crear. Todo se cierra hablando directamente conmigo.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Me escribes por WhatsApp</h3>
+          <p>Toca el botón de cualquier tour o cuéntame qué fechas vienes, cuántas personas son y qué te llama más la atención.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Cuadramos la ruta y la hora</h3>
+          <p>Te confirmo disponibilidad, punto exacto de encuentro y cualquier detalle práctico (como si hace falta billete de tren zona ABC).</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Nos vemos en Berlín</h3>
+          <p>Caminamos (o remamos) sin apuros, y al terminar te llevas mis recomendaciones reales para comer y moverte el resto del viaje.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>¿Cómo funciona el precio de los tours privados (75 €/h por grupo)?</summary>
+          <p>El precio es total por el grupo, no por persona. Los recorridos privados a pie duran 3 horas y admiten hasta 30 personas (para parejas, familias o amigos sale muy económico). El tour de Kayak por Berlín dura 4 horas y el alquiler del kayak va aparte.</p>
+        </details>
+        <details>
+          <summary>¿Incluyen los billetes de tren en Potsdam y Sachsenhausen?</summary>
+          <p>No. Tanto Potsdam como Sachsenhausen están en la zona C del transporte público de Berlín, así que cada persona compra su propio billete BVG zona ABC (o usa su Deutschlandticket si ya lo tiene).</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona un free tour con propina?</summary>
+          <p>No tienen un precio fijo al reservar. Haces el recorrido completo y al final aportas lo que consideres justo según cómo lo hayas pasado.</p>
+        </details>
+        <details>
+          <summary>¿Podemos combinar varios temas en una ruta a medida?</summary>
+          <p>Sí, es lo que más disfruto hacer. Escríbeme por WhatsApp, dime qué te apetece ver (historia, arquitectura, barrios, parques o un poco de todo) y lo diseñamos a tu ritmo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="end" id="end">
-  <div class="end-cta">
-    <img class="end-avatar" src="img/carlos-avatar.jpg?v=2" alt="Carlos Maza, guía en Berlín">
-    <div class="end-copy">
-      <span class="eyebrow">Primero te conozco · Luego te enseño mi Berlín</span>
-      <h2>¿Ninguno encaja? Construyamos el tuyo.</h2>
-      <p>Cuéntame cuántas personas vienen, en qué fechas y qué te llama la atención. Hablamos por WhatsApp y armamos una ruta pensada para ti, sin comisiones ni guiones repetidos.</p>
-      <a class="btn" id="end-btn" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+<footer class="site-footer" id="end">
+  <div class="closing-cta">
+    <div class="closing-copy">
+      <h2>¿No sabes por dónde empezar en Berlín?</h2>
+      <p>Escríbeme con tus fechas y te ayudo a elegir qué tours encajan mejor con tu viaje, o montamos una ruta pensada para ti.</p>
+    </div>
+    <a class="closing-btn" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">Escribir a Carlos por WhatsApp</a>
+  </div>
+  <div class="foot-bar">
+    <div class="foot-inner">
+      <nav class="foot-links" aria-label="Pie de página">
+        <a href="#nivel-1">Tours</a>
+        <a href="mapa.html">Mapa de Berlín</a>
+        <a href="blog/">Blog</a>
+        <a href="https://instagram.com/berlines.es" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@berlines.es" target="_blank" rel="noopener">TikTok</a>
+        <a href="mailto:carlosmazap@gmail.com">Email</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+      <small class="foot-legal">© 2026 berlines.es, Carlos Maza. Kleinunternehmer gem. § 19 UStG (keine Umsatzsteuer ausgewiesen).</small>
     </div>
   </div>
-  <nav class="foot" aria-label="Pie de página">
-    <a href="mapa.html">Mapa de Berlín</a>
-    <a href="blog/">Blog</a>
-    <a href="https://instagram.com/berlines.es" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://tiktok.com/@berlines.es" target="_blank" rel="noopener">TikTok</a>
-    <a href="mailto:carlosmazap@gmail.com">Email</a>
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-    <small>© 2026 berlines.es · Carlos Maza · Kleinunternehmer gem. § 19 UStG (keine Umsatzsteuer ausgewiesen)</small>
-  </nav>
 </footer>
 
-<script src="scenes.js?v=2"></script>
+<script src="scenes.js?v=3"></script>
 <script>
 (function () {
   var WA = 'https://wa.me/4915567304172?text=';
@@ -579,88 +753,70 @@ a { color: inherit; }
     return n;
   }
 
-  function fact(label, value, wide) {
-    if (!value) return null;
-    return el('div', wide ? { class: 'wide' } : {}, [
-      el('dt', { text: label }),
-      el('dd', { text: value })
-    ]);
-  }
-
   function buildCard(t, isSober) {
     var open = t.booking === 'open';
     var msg = open
       ? '¡Hola, Carlos! Quiero reservar: ' + t.name
-      : '¡Hola, Carlos! Me interesa consultar sobre: ' + t.name;
+      : '¡Hola, Carlos! Me interesa consultar sobre el tour privado de ' + t.name;
 
-    var media = null;
+    var mediaInner = null;
     if (t.hero) {
-      media = el('img', {
-        class: 'hero',
+      mediaInner = el('img', {
         src: t.hero,
         alt: t.name,
         loading: 'lazy',
         decoding: 'async'
       });
-      if (t.heroPos) media.style.objectPosition = t.heroPos;
-      media.addEventListener('error', function () {
-        media.replaceWith(el('div', { class: 'plate', 'aria-hidden': 'true' }, [
-          el('span', { class: 'plate-tag', text: 'berlines.es · Ruta privada' }),
+      if (t.heroPos) mediaInner.style.objectPosition = t.heroPos;
+      mediaInner.addEventListener('error', function () {
+        mediaInner.replaceWith(el('div', { class: 'plate', 'aria-hidden': 'true' }, [
           el('span', { class: 'plate-title', text: t.name }),
-          el('span', { class: 'plate-sub', text: t.monogram || 'BERLÍN' })
+          el('span', { class: 'plate-sub', text: t.monogram || 'Ruta privada en Berlín' })
         ]));
       });
     } else {
-      media = el('div', { class: 'plate', 'aria-hidden': 'true' }, [
-        el('span', { class: 'plate-tag', text: 'berlines.es · Ruta privada' }),
+      mediaInner = el('div', { class: 'plate', 'aria-hidden': 'true' }, [
         el('span', { class: 'plate-title', text: t.name }),
-        el('span', { class: 'plate-sub', text: t.monogram || 'BERLÍN' })
+        el('span', { class: 'plate-sub', text: t.monogram || 'Ruta privada en Berlín' })
       ]);
     }
 
-    var ruta = null;
-    if (Array.isArray(t.ruta) && t.ruta.length) {
-      ruta = el('details', { class: 'ruta' }, [
-        el('summary', { text: 'Ruta · ' + t.ruta.length + (t.ruta.length === 1 ? ' parada' : ' paradas') }),
-        el('ol', {}, t.ruta.map(function (s) {
-          return el('li', {}, [
-            el('span', { class: 'stop', text: s.stop || '' }),
-            s.note ? el('span', { class: 'note', text: s.note }) : null
-          ]);
-        }))
-      ]);
-    }
+    var mediaWrap = el('div', { class: 'card-media' }, [
+      mediaInner,
+      t.badge ? el('span', { class: 'card-tag', text: t.badge }) : null
+    ]);
+
+    var metaParts = [];
+    if (t.duration) metaParts.push(t.duration);
+    if (t.schedule) metaParts.push(t.schedule.charAt(0).toLowerCase() + t.schedule.slice(1));
+    var metaLine = metaParts.join(', ');
 
     return el('article', { class: 'card', id: t.id }, [
-      media,
+      mediaWrap,
       el('div', { class: 'card-body' }, [
         el('h3', { text: t.name }),
-        (!isSober && t.note) ? el('p', { class: 'hand-note', text: '“' + t.note + '”' }) : null,
-        el('dl', { class: 'facts' }, [
-          fact('Duración', t.duration),
-          fact('Precio', t.price),
-          open ? fact('Horario', t.schedule, true) : null,
-          t.group ? fact('Formato', t.group, true) : null
-        ]),
-        t.blurb ? el('p', { class: 'blurb', text: t.blurb }) : null,
-        ruta,
-        el('span', { class: 'spacer', 'aria-hidden': 'true' }),
-        el('a', {
-          class: 'btn',
-          href: WA + encodeURIComponent(msg),
-          target: '_blank',
-          rel: 'noopener',
-          text: open ? 'Reservar' : 'Reservar por WhatsApp'
-        })
+        metaLine ? el('p', { class: 'card-meta', text: metaLine }) : null,
+        t.blurb ? el('p', { class: 'card-blurb', text: t.blurb }) : null,
+        (!isSober && t.note) ? el('p', { class: 'card-note', text: '«' + t.note + '»' }) : null,
+        el('span', { class: 'card-spacer', 'aria-hidden': 'true' }),
+        el('div', { class: 'card-footer' }, [
+          el('span', { class: 'card-price', text: t.price || '' }),
+          el('a', {
+            class: 'card-btn',
+            href: WA + encodeURIComponent(msg),
+            target: '_blank',
+            rel: 'noopener',
+            text: open ? 'Reservar' : 'Consultar'
+          })
+        ])
       ])
     ]);
   }
 
-  function wireMobileSwipe(grid, count) {
-    if (count < 2) return { bar: null, prevRail: null, nextRail: null };
-    var counter = el('span', { text: '1 / ' + count });
+  function wireMobileCarousel(grid, count) {
+    if (count < 2) return { prevRail: null, nextRail: null, dotsWrap: null };
     var dots = [];
-    var dotsWrap = el('div', { class: 'swipe-dots' });
+    var dotsWrap = el('div', { class: 'mobile-dots', 'aria-label': 'Cambiar tour' });
 
     function scrollToIdx(idx) {
       var cards = grid.querySelectorAll('.card');
@@ -673,7 +829,7 @@ a { color: inherit; }
       (function (idx) {
         var d = el('button', {
           type: 'button',
-          class: 'swipe-dot' + (idx === 0 ? ' active' : ''),
+          class: 'mobile-dot' + (idx === 0 ? ' active' : ''),
           'aria-label': 'Ver tour ' + (idx + 1)
         });
         d.onclick = function () { scrollToIdx(idx); };
@@ -683,25 +839,11 @@ a { color: inherit; }
     }
 
     var currentIdx = 0;
-    var prevBtn = el('button', { type: 'button', class: 'swipe-arrow', 'aria-label': 'Anterior', text: '‹' });
-    var nextBtn = el('button', { type: 'button', class: 'swipe-arrow', 'aria-label': 'Siguiente', text: '›' });
     var prevRail = el('button', { type: 'button', class: 'rail-arrow prev is-hidden', 'aria-label': 'Tour anterior', text: '‹' });
     var nextRail = el('button', { type: 'button', class: 'rail-arrow next', 'aria-label': 'Siguiente tour', text: '›' });
 
-    function goPrev() { scrollToIdx(Math.max(0, currentIdx - 1)); }
-    function goNext() { scrollToIdx(Math.min(count - 1, currentIdx + 1)); }
-    prevBtn.onclick = goPrev;
-    nextBtn.onclick = goNext;
-    prevRail.onclick = goPrev;
-    nextRail.onclick = goNext;
-
-    function syncUI(idx) {
-      currentIdx = idx;
-      counter.textContent = (idx + 1) + ' / ' + count;
-      dots.forEach(function (dot, di) { dot.classList.toggle('active', di === idx); });
-      prevRail.classList.toggle('is-hidden', idx <= 0);
-      nextRail.classList.toggle('is-hidden', idx >= count - 1);
-    }
+    prevRail.onclick = function () { scrollToIdx(Math.max(0, currentIdx - 1)); };
+    nextRail.onclick = function () { scrollToIdx(Math.min(count - 1, currentIdx + 1)); };
 
     grid.addEventListener('scroll', function () {
       var cards = grid.querySelectorAll('.card');
@@ -714,29 +856,22 @@ a { color: inherit; }
         var dist = Math.abs(cardCenter - center);
         if (dist < minDist) { minDist = dist; closest = c; }
       }
-      if (closest !== currentIdx) syncUI(closest);
+      if (closest !== currentIdx) {
+        currentIdx = closest;
+        dots.forEach(function (dot, di) { dot.classList.toggle('active', di === closest); });
+        prevRail.classList.toggle('is-hidden', closest <= 0);
+        nextRail.classList.toggle('is-hidden', closest >= count - 1);
+      }
     }, { passive: true });
 
-    var bar = el('div', { class: 'swipe-bar' }, [
-      el('span', { class: 'swipe-hint' }, [el('span', { text: 'Desliza ← →' }), counter]),
-      dotsWrap,
-      el('div', { class: 'swipe-arrows' }, [prevBtn, nextBtn])
-    ]);
-    return { bar: bar, prevRail: prevRail, nextRail: nextRail };
-  }
-
-  function levelButtonTheme(k) {
-    if (k === '1') return { btn: '#24222D', text: '#FAF6F0', hover: '#C97860', hoverText: '#171F23', note: '#8F4232' };
-    if (k === '2') return { btn: '#24222D', text: '#EFE7DE', hover: '#DE6B96', hoverText: '#171F23', note: '#7D3354' };
-    if (k === '3') return { btn: '#E3E1DB', text: '#212425', hover: '#FFFFFF', hoverText: '#171F23', note: '#E3E1DB' };
-    return { btn: '#E69A52', text: '#171F23', hover: '#F4B878', hoverText: '#171F23', note: '#E69A52' };
+    return { prevRail: prevRail, nextRail: nextRail, dotsWrap: dotsWrap };
   }
 
   function levelSceneType(k) {
     if (k === '1') return 'surface';
     if (k === '2') return 'kreuzberg';
     if (k === '4') return 'catacombs';
-    return null; /* Level 3 stays strictly illustration-free! */
+    return null; /* Level 3 stays strictly illustration-free */
   }
 
   function render(data) {
@@ -745,17 +880,14 @@ a { color: inherit; }
     var keys = Object.keys(levels).sort(function (a, b) { return Number(a) - Number(b); });
 
     root.textContent = '';
-    var index = document.getElementById('levels-index');
-    var sections = [];
+    var chapterNav = document.getElementById('chapter-nav');
 
     keys.forEach(function (k) {
       var L = levels[k];
       var list = tours.filter(function (t) { return String(t.level) === k; });
       var isSober = (k === '3');
       var sceneType = levelSceneType(k);
-      var bt = levelButtonTheme(k);
 
-      // Between Level 1 and Level 2: Pink Pipe Chute with scroll-linked bulge!
       if (k === '2') {
         root.appendChild(el('div', { class: 'pipe-bridge', 'aria-hidden': 'true' }, [
           el('canvas', { class: 'scene-canvas', 'data-scene': 'pipe' })
@@ -765,36 +897,21 @@ a { color: inherit; }
       var sec = el('section', {
         class: 'level' + (isSober ? ' sober' : '') + (sceneType ? ' has-scene' : ''),
         id: 'nivel-' + k,
-        'data-level': k,
         'aria-labelledby': 'nivel-' + k + '-t'
       });
 
       var s = sec.style;
-      s.setProperty('--bg', L.bg);
-      s.setProperty('--ink', L.ink);
-      s.setProperty('--card-bg', L.cardBg || L.bg);
-      s.setProperty('--card-ink', L.cardInk || L.ink);
-      s.setProperty('--accent', L.accent || L.ink);
-      s.setProperty('--btn', bt.btn);
-      s.setProperty('--btn-text', bt.text);
-      s.setProperty('--btn-hover', bt.hover);
-      s.setProperty('--btn-hover-text', bt.hoverText);
-      s.setProperty('--note-ink', bt.note);
-      sec.dataset.labelNum = '−' + k;
-      sec.dataset.labelName = L.name;
+      s.setProperty('--lvl-bg', L.bg);
+      s.setProperty('--lvl-ink', L.ink);
+      s.setProperty('--lvl-muted', L.muted || L.ink);
+      s.setProperty('--card-bg', L.cardBg || '#FFFFFF');
+      s.setProperty('--card-ink', L.cardInk || '#1C2128');
 
       sec.appendChild(el('div', { class: 'level-head' }, [
-        el('div', { class: 'level-head-main' }, [
-          el('div', { class: 'level-num', 'aria-hidden': 'true', text: '−' + k }),
-          el('div', { class: 'level-title' }, [
-            el('span', { class: 'kicker', text: 'Nivel −' + k + ' · ' + (L.kicker || (list.length + ' tours')) }),
-            el('h2', { id: 'nivel-' + k + '-t', text: L.name })
-          ])
-        ]),
-        L.intro ? el('p', { class: 'level-intro', text: L.intro }) : null
+        el('h2', { id: 'nivel-' + k + '-t', text: L.name }),
+        L.intro ? el('p', { text: L.intro }) : null
       ]));
 
-      // Sticky animated pixel-art backdrop for Levels 1, 2 & 4 (cards overlap smoothly over its lower edge)
       if (sceneType) {
         sec.appendChild(el('div', { class: 'scene-stage', 'aria-hidden': 'true' }, [
           el('canvas', { class: 'scene-canvas', 'data-scene': sceneType, 'data-anchor': '#nivel-' + k })
@@ -804,78 +921,27 @@ a { color: inherit; }
       if (list.length) {
         var gridCls = 'grid' + (list.length === 2 ? ' count-2' : (list.length === 5 ? ' count-5' : ''));
         var grid = el('div', { class: gridCls }, list.map(function (t) { return buildCard(t, isSober); }));
-        var swipe = wireMobileSwipe(grid, list.length);
+        var swipe = wireMobileCarousel(grid, list.length);
         var railWrap = el('div', { class: 'rail-wrap' }, [grid, swipe.prevRail, swipe.nextRail]);
-        sec.appendChild(el('div', { class: 'cards-stage' }, [swipe.bar, railWrap]));
+        sec.appendChild(el('div', { class: 'cards-stage' }, [railWrap, swipe.dotsWrap]));
       }
 
       root.appendChild(sec);
-      sections.push(sec);
 
-      index.appendChild(el('li', {}, [
-        el('a', { href: '#nivel-' + k }, [
-          el('span', { class: 'n', text: '−' + k }),
-          el('span', { class: 'nm', text: L.name }),
-          el('span', { class: 'ct', text: list.length + (list.length === 1 ? ' tour' : ' tours') })
-        ])
+      chapterNav.appendChild(el('a', { class: 'chapter-link', href: '#nivel-' + k }, [
+        el('span', { text: L.name }),
+        el('span', { class: 'chapter-count', text: '(' + list.length + ')' })
       ]));
     });
 
-    if (window.BerlinesScenes) {
-      window.BerlinesScenes.mountAll(document);
-    }
-
-    // Sticky top bar tracks current level colors & depth label
-    var bar = document.getElementById('bar');
-    var depth = document.getElementById('depth');
-    var theme = document.querySelector('meta[name="theme-color"]');
-
-    function setBar(bg, ink, accent, num, name) {
-      bar.style.setProperty('--bar-bg', bg);
-      bar.style.setProperty('--bar-ink', ink);
-      bar.style.setProperty('--bar-accent', accent);
-      depth.textContent = '';
-      depth.appendChild(el('b', { text: num }));
-      depth.appendChild(el('span', { text: ' · ' + name }));
-      if (theme) theme.content = bg;
-    }
-
-    setBar('#E8B8A4', '#24222D', '#8F4232', 'Superficie', 'Berlín');
-
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var t = e.target;
-          if (t.classList.contains('hero-surface')) {
-            setBar('#E8B8A4', '#24222D', '#8F4232', 'Superficie', 'Berlín');
-          } else if (t.id === 'end') {
-            setBar('#171F23', '#F2EAE0', '#E69A52', '−4', 'Ven conmigo');
-          } else {
-            var L = levels[t.dataset.level];
-            if (L) setBar(L.bg, L.ink, L.accent, t.dataset.labelNum, t.dataset.labelName);
-          }
-        });
-      }, { rootMargin: '-56px 0px -78% 0px' });
-
-      io.observe(document.querySelector('.hero-surface'));
-      sections.forEach(function (sec) { io.observe(sec); });
-      io.observe(document.getElementById('end'));
-    }
-
-    if (location.hash) {
-      var target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
-    }
+    if (window.BerlinesScenes) window.BerlinesScenes.mountAll(root);
   }
 
-  fetch('tours.json', { cache: 'no-cache' })
+  fetch('tours.json?v=3')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function () {
-      status.textContent = 'No se han podido cargar los tours. ';
-      status.appendChild(el('a', { href: 'https://wa.me/4915567304172', text: 'Escríbeme por WhatsApp' }));
-      status.appendChild(document.createTextNode(' y te cuento.'));
+      status.textContent = 'No se pudieron cargar los tours. Escríbeme por WhatsApp al +49 1556 7304172.';
     });
 })();
 </script>
