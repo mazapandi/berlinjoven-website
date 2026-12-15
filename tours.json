@@ -78,6 +78,7 @@
     {
       "id": "tiergarten",
       "name": "Tiergarten",
+      "subtitle": "El gran misterio de la piedra que falta",
       "badge": "Privado",
       "level": 1,
       "booking": "private",
@@ -224,21 +225,6 @@
       "hero": "img/schoneweide.jpg",
       "heroPos": "55% 42%",
       "monogram": "AEG / Spree",
-      "ruta": []
-    },
-    {
-      "id": "piedra-que-falta",
-      "name": "El gran misterio de la piedra que falta",
-      "badge": "Privado",
-      "level": 4,
-      "booking": "private",
-      "schedule": "Hasta 30 personas",
-      "price": "75 €/h por grupo",
-      "duration": "3 horas",
-      "blurb": "Una ruta privada diferente por Berlín siguiendo pistas, rincones poco conocidos e historias que no salen en las guías habituales.",
-      "note": "",
-      "hero": "",
-      "monogram": "Ruta privada en Berlín",
       "ruta": []
     }
   ]

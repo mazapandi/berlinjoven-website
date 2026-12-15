@@ -177,31 +177,54 @@ button { font: inherit; }
   position: relative;
   background: var(--lvl-bg, #F8F7F4);
   color: var(--lvl-ink, #1C2128);
-  padding-bottom: clamp(48px, 7vw, 84px);
+  padding: clamp(24px, 3.5vw, 40px) 0 clamp(48px, 7vw, 84px);
 }
 .level-head {
   max-width: 1160px; margin: 0 auto;
-  padding: clamp(34px, 5vw, 56px) 20px clamp(18px, 3vw, 26px);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px;
+  padding: clamp(16px, 3vw, 28px) 20px clamp(18px, 3vw, 26px);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 32px;
 }
 .level-head h2 {
-  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
-  font-weight: 800; line-height: 1.15; letter-spacing: -.025em;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 800; line-height: 1.12; letter-spacing: -.025em;
 }
 .level-head p {
-  max-width: 52ch; font-size: .98rem; line-height: 1.6;
+  max-width: 48ch; font-size: .94rem; line-height: 1.5;
   color: var(--lvl-muted, #5A6270);
 }
 
-/* Pastel Pixel-Art Scenic Strips (full height visible: zero cropping of TV Tower or Brandenburg Gate) */
+/* Pastel Pixel-Art Scenic Strips: Title sits cleanly ON the upper sky, cards sit BELOW so kayak is never covered! */
 .scene-stage {
-  position: sticky; top: 66px; z-index: 1;
+  position: relative; z-index: 1;
   max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
+.scene-frame {
+  position: relative; overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px -16px rgba(24, 29, 38, 0.22);
+}
+.scene-overlay {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  padding: clamp(16px, 2.6vw, 26px) clamp(18px, 3vw, 30px) 28px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 28px;
+  pointer-events: none;
+}
+.level[data-level="1"] .scene-overlay {
+  color: #24212E;
+  background: linear-gradient(180deg, rgba(255, 250, 252, 0.42) 0%, rgba(255, 250, 252, 0) 100%);
+}
+.level[data-level="1"] .scene-overlay p { color: #3D384A; }
+.level[data-level="2"] .scene-overlay,
+.level[data-level="4"] .scene-overlay {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(26, 24, 38, 0.45) 0%, rgba(26, 24, 38, 0) 100%);
+  text-shadow: 0 1px 10px rgba(18, 20, 30, 0.4);
+}
+.level[data-level="2"] .scene-overlay p,
+.level[data-level="4"] .scene-overlay p { color: rgba(255, 255, 255, 0.9); }
+
 .scene-canvas {
   display: block; width: 100%; height: auto;
-  border-radius: 18px;
-  box-shadow: 0 12px 32px -16px rgba(24, 29, 38, 0.22);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
@@ -212,17 +235,16 @@ button { font: inherit; }
 .pipe-bridge .scene-canvas {
   max-width: 1120px; margin: 0 auto;
   height: clamp(64px, 9.5vw, 124px);
-  border-radius: 0; box-shadow: none;
   object-fit: fill;
 }
 
-/* Cards Stage gently overlaps bottom of pixel-art strip */
+/* Cards sit cleanly right below the river so the kayak & pipe are 100% visible while scrolling */
 .cards-stage {
   position: relative; z-index: 2;
   max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
 .level.has-scene .cards-stage {
-  margin-top: clamp(-40px, -3.5vw, -18px);
+  margin-top: 22px;
 }
 
 /* Desktop Grids */
@@ -299,6 +321,9 @@ button { font: inherit; }
 }
 .card h3 {
   font-size: 1.2rem; font-weight: 700; line-height: 1.25; letter-spacing: -.015em;
+}
+.card-subtitle {
+  margin-top: 3px; font-size: .9rem; font-weight: 600; color: var(--rose);
 }
 .card-meta {
   margin-top: 6px; font-size: .84rem; font-weight: 500;
@@ -523,14 +548,20 @@ button { font: inherit; }
   .nav-links { display: none; }
   .nav-inner { height: 60px; }
 
-  .level-head { padding: 28px 18px 16px; }
+  .level-head { padding: 18px 18px 14px; }
   .scene-stage { padding: 0; }
-  .scene-canvas {
-    border-radius: 0; box-shadow: none;
-    height: clamp(200px, 33vh, 260px);
-    object-fit: cover; object-position: center top;
+  .scene-frame { border-radius: 0; box-shadow: none; }
+  .scene-overlay {
+    position: relative; padding: 18px 18px 14px;
+    background: transparent !important; text-shadow: none !important;
   }
-  .level.has-scene .cards-stage { margin-top: -16px; padding: 0; }
+  .level[data-level="1"] .scene-overlay { color: var(--ink); }
+  .level[data-level="1"] .scene-overlay p { color: var(--muted); }
+  .scene-canvas {
+    height: clamp(200px, 34vh, 260px);
+    object-fit: cover; object-position: center center;
+  }
+  .level.has-scene .cards-stage { margin-top: 16px; padding: 0; }
   .cards-stage { padding: 0; }
 
   .rail-arrow { display: inline-flex; }
@@ -743,7 +774,7 @@ button { font: inherit; }
   </div>
 </footer>
 
-<script src="scenes.js?v=3"></script>
+<script src="scenes.js?v=4"></script>
 <script>
 (function () {
   var WA = 'https://wa.me/4915567304172?text=';
@@ -803,6 +834,7 @@ button { font: inherit; }
       mediaWrap,
       el('div', { class: 'card-body' }, [
         el('h3', { text: t.name }),
+        t.subtitle ? el('p', { class: 'card-subtitle', text: t.subtitle }) : null,
         metaLine ? el('p', { class: 'card-meta', text: metaLine }) : null,
         t.blurb ? el('p', { class: 'card-blurb', text: t.blurb }) : null,
         (!isSober && t.note) ? el('p', { class: 'card-note', text: '«' + t.note + '»' }) : null,
@@ -905,6 +937,7 @@ button { font: inherit; }
       var sec = el('section', {
         class: 'level' + (isSober ? ' sober' : '') + (sceneType ? ' has-scene' : ''),
         id: 'nivel-' + k,
+        'data-level': k,
         'aria-labelledby': 'nivel-' + k + '-t'
       });
 
@@ -915,15 +948,20 @@ button { font: inherit; }
       s.setProperty('--card-bg', L.cardBg || '#FFFFFF');
       s.setProperty('--card-ink', L.cardInk || '#1C2128');
 
-      sec.appendChild(el('div', { class: 'level-head' }, [
+      var headNodes = [
         el('h2', { id: 'nivel-' + k + '-t', text: L.name }),
         L.intro ? el('p', { text: L.intro }) : null
-      ]));
+      ];
 
       if (sceneType) {
-        sec.appendChild(el('div', { class: 'scene-stage', 'aria-hidden': 'true' }, [
-          el('canvas', { class: 'scene-canvas', 'data-scene': sceneType, 'data-anchor': '#nivel-' + k })
+        sec.appendChild(el('div', { class: 'scene-stage' }, [
+          el('div', { class: 'scene-frame' }, [
+            el('div', { class: 'level-head scene-overlay' }, headNodes),
+            el('canvas', { class: 'scene-canvas', 'data-scene': sceneType })
+          ])
         ]));
+      } else {
+        sec.appendChild(el('div', { class: 'level-head' }, headNodes));
       }
 
       if (list.length) {
@@ -945,7 +983,7 @@ button { font: inherit; }
     if (window.BerlinesScenes) window.BerlinesScenes.mountAll(root);
   }
 
-  fetch('tours.json?v=4')
+  fetch('tours.json?v=5')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function () {

@@ -627,13 +627,15 @@
   /* ─────────────────────────────────────────────────────────────────────────
      SCENE RUNNER
      ───────────────────────────────────────────────────────────────────────── */
-  function computeScrollProgress(anchor) {
-    var rect = anchor.getBoundingClientRect();
+  function computeScrollProgress(canvas) {
+    var rect = canvas.getBoundingClientRect();
     var vh = window.innerHeight || 800;
-    var total = rect.height + vh * 0.35;
-    if (total <= 0) return 0.5;
-    var progressed = (vh * 0.72) - rect.top;
-    return clamp(progressed / total, 0, 1);
+    // Starts at 0 when canvas enters lower screen, reaches 1 right as canvas reaches top bar (fully visible!)
+    var startTop = vh * 0.86;
+    var endTop = 58;
+    var span = startTop - endTop;
+    if (span <= 0) return 0.5;
+    return clamp((startTop - rect.top) / span, 0, 1);
   }
 
   function mountScene(canvas, type) {
@@ -644,8 +646,7 @@
     else if (type === 'catacombs') drawFn = createCatacombsScene(canvas);
     if (!drawFn) return;
 
-    var anchorSel = canvas.dataset.anchor;
-    var anchor = (anchorSel && document.querySelector(anchorSel)) || canvas.closest('section') || canvas;
+    var anchor = canvas;
 
     var startedAt = null;
     var visible = false;
