@@ -85,7 +85,7 @@
       "price": "75 €/h por grupo",
       "duration": "3 horas",
       "blurb": "El gran parque del centro: historia prusiana, los bombardeos, el memorial soviético y senderos escondidos en medio de la ciudad.",
-      "note": "En invierno el canal llega a congelarse",
+      "note": "",
       "hero": "img/tours-abril-2025/tiergarten1.webp",
       "heroPos": "50% 45%",
       "ruta": []
@@ -227,18 +227,18 @@
       "ruta": []
     },
     {
-      "id": "grunewald",
-      "name": "Grunewald",
+      "id": "piedra-que-falta",
+      "name": "El gran misterio de la piedra que falta",
       "badge": "Privado",
       "level": 4,
       "booking": "private",
       "schedule": "Hasta 30 personas",
       "price": "75 €/h por grupo",
       "duration": "3 horas",
-      "blurb": "El gran bosque del oeste de Berlín: pinos centenarios, el lago Teufelssee, historia escondida entre senderos y naturaleza a veinte minutos del centro.",
-      "note": "El bosque donde voy a desconectar de la ciudad",
+      "blurb": "Una ruta privada diferente por Berlín siguiendo pistas, rincones poco conocidos e historias que no salen en las guías habituales.",
+      "note": "",
       "hero": "",
-      "monogram": "Bosque y Teufelssee",
+      "monogram": "Ruta privada en Berlín",
       "ruta": []
     }
   ]
