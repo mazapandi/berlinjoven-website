@@ -33,8 +33,8 @@ body {
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
-a { color: inherit; }
-button { font: inherit; }
+a { color: inherit; touch-action: manipulation; }
+button { font: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2.5px solid var(--brand); outline-offset: 2px; }
 
 /* ── Top Header (matches index.html) ── */
@@ -50,21 +50,25 @@ button { font: inherit; }
 }
 .brand span { color: var(--rose); }
 .nav-back {
+  position: relative;
   font-size: .9rem; font-weight: 500; color: var(--mid);
   text-decoration: none; transition: color .15s ease;
 }
+.nav-back::after { content: ""; position: absolute; inset: -12px -8px; }
 .nav-back:hover { color: var(--ink); }
 .bar-tag {
   font-size: .86rem; color: var(--mid); flex: 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .bar-cta {
+  position: relative;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 7px 14px 7px 7px; border-radius: 999px;
   background: var(--ink); color: #FFFFFF;
   font-weight: 600; font-size: .85rem; text-decoration: none; white-space: nowrap;
   transition: background-color .15s ease;
 }
+.bar-cta::after { content: ""; position: absolute; inset: -8px; border-radius: 999px; }
 .bar-cta:hover { background: var(--brand); }
 .bar-cta img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 .bar-cta .short { display: none; }
@@ -87,6 +91,7 @@ button { font: inherit; }
 .filters-bar::-webkit-scrollbar { display: none; }
 
 .chip {
+  position: relative;
   appearance: none; -webkit-appearance: none; cursor: pointer;
   background: var(--soft); color: var(--ink);
   border: 1px solid var(--line); border-radius: 999px;
@@ -95,6 +100,8 @@ button { font: inherit; }
   display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; flex: 0 0 auto;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
+/* Invisible enlarged touch rim for forgiving mobile taps without changing visual size */
+.chip::after { content: ""; position: absolute; inset: -9px -4px; border-radius: 999px; }
 .chip:hover { border-color: rgba(28, 33, 40, 0.35); }
 .chip .sw { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 .chip[aria-pressed="false"] { opacity: .82; }
@@ -187,6 +194,7 @@ button { font: inherit; }
 .blank-prompt p { font-size: .88rem; color: var(--mid); margin-top: 8px; line-height: 1.55; }
 .quick-picks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
 .quick-pick {
+  position: relative;
   appearance: none; -webkit-appearance: none; cursor: pointer;
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 12px; border-radius: 999px;
@@ -194,11 +202,12 @@ button { font: inherit; }
   border: 1px solid var(--line); font-size: .8rem; font-weight: 600;
   transition: background-color .15s ease, color .15s ease;
 }
+.quick-pick::after { content: ""; position: absolute; inset: -7px -4px; border-radius: 999px; }
 .quick-pick:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 .quick-pick .sw { width: 8px; height: 8px; border-radius: 50%; }
 .quick-pick.route-pick { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
 
-/* Hidden Easter-Egg Späti Mode Button */
+/* Hidden Easter-Egg Späti Mode Button (generous invisible touch halo) */
 .spati-secret {
   position: absolute; right: 12px; bottom: 36px; z-index: 22;
   appearance: none; -webkit-appearance: none; cursor: pointer;
@@ -210,6 +219,7 @@ button { font: inherit; }
   font-size: 1.1rem; line-height: 1;
   opacity: .72; transition: opacity .15s ease, transform .15s ease, background-color .15s ease;
 }
+.spati-secret::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
 .spati-secret:hover { opacity: 1; transform: scale(1.08); }
 .spati-secret[aria-pressed="true"] {
   opacity: 1; background: #F4B97A; border-color: var(--ink); transform: scale(1.1);
@@ -228,10 +238,12 @@ button { font: inherit; }
 .spati-banner.active { display: flex; }
 .spati-banner b { color: #F4B97A; }
 .spati-exit {
+  position: relative;
   appearance: none; -webkit-appearance: none; cursor: pointer;
   padding: 5px 12px; border-radius: 999px; background: #F4B97A; color: #1C2128;
   border: 0; font-weight: 700; font-size: .78rem; white-space: nowrap;
 }
+.spati-exit::after { content: ""; position: absolute; inset: -12px; border-radius: 999px; }
 
 /* ── Routes Panel Overlay ── */
 .routes-panel {
@@ -294,19 +306,22 @@ button { font: inherit; }
   font-family: var(--sans); font-weight: 800; font-size: .74rem;
   color: #FFFFFF; border: 2px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.28); cursor: pointer;
 }
+.route-pin::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
 
-/* ── Regular Markers & Popups ── */
+/* ── Regular Markers & Popups (invisible 46px touch rim around 14px pin!) ── */
 .pin {
   width: 14px; height: 14px; border-radius: 50%;
   border: 2px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.3); cursor: pointer;
   transition: transform .12s ease;
 }
+.pin::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; }
 .pin:hover { transform: scale(1.25); }
 .pin.feat {
   width: 17px; height: 17px;
   border: 2.5px solid #FFFFFF;
   box-shadow: 0 0 0 2px #1C2128, 0 3px 8px rgba(0,0,0,0.3);
 }
+.pin.feat::after { inset: -14px; }
 
 .maplibregl-popup-content {
   font-family: var(--sans);
@@ -354,7 +369,7 @@ button { font: inherit; }
 }
 .pop-tour:hover { border-color: var(--ink); }
 
-/* ── Mobile Drawer Toggle ── */
+/* ── Mobile Drawer Toggle (large invisible touch rim) ── */
 .mobile-toggle {
   display: none;
   position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -364,6 +379,9 @@ button { font: inherit; }
   border: 0; box-shadow: var(--shadow);
   font-weight: 600; font-size: .88rem; white-space: nowrap;
 }
+.mobile-toggle::after { content: ""; position: absolute; inset: -12px -16px; border-radius: 999px; }
+.close-drawer, .routes-close { position: relative; }
+.close-drawer::after, .routes-close::after { content: ""; position: absolute; inset: -12px; }
 .mobile-toggle.hidden { display: none !important; }
 
 @media (max-width: 780px) {
@@ -719,14 +737,25 @@ function enterSpatiMode() {
   }
 }
 
-map.on('click', 'spati-points', (e) => {
-  const feat = e.features && e.features[0];
-  if (!feat) return;
+/* Generous ±18px touch tolerance around Späti beer pins on mobile! */
+map.on('click', (e) => {
+  if (!spatiMode || !map.getLayer('spati-points')) return;
+  const pad = 18;
+  const bbox = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+  const hits = map.queryRenderedFeatures(bbox, { layers: ['spati-points'] });
+  if (!hits || !hits.length) return;
+  let feat = hits[0];
+  let bestDist = Infinity;
+  hits.forEach(f => {
+    const pt = map.project(f.geometry.coordinates);
+    const d = Math.hypot(pt.x - e.point.x, pt.y - e.point.y);
+    if (d < bestDist) { bestDist = d; feat = f; }
+  });
   const props = feat.properties;
   const coords = feat.geometry.coordinates.slice();
   const gUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(props.lat + ',' + props.lng);
   const html =
-    `<div class="pop-meta">🍺 Späti · OpenStreetMap</div>` +
+    `<div class="pop-meta">🍺 Späti, OpenStreetMap</div>` +
     `<h4 class="pop-title">${esc(props.n)}</h4>` +
     (props.a ? `<p class="pop-sub">📍 ${esc(props.a)}</p>` : '') +
     (props.h ? `<p class="pop-sub">🕒 ${esc(props.h)}</p>` : '') +

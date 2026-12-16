@@ -655,12 +655,52 @@
     var lastP = currentP;
     var lastFrame = 0;
 
+    /* Mobile camera slider: auto-tracks Carlos horizontally on narrow screens + supports finger drag */
+    var manualPan = null;
+    var touchStartX = 0, touchStartY = 0, touchStartPan = 0, draggingHoriz = false;
+    if (type !== 'pipe') {
+      canvas.addEventListener('touchstart', function (ev) {
+        if (!ev.touches || ev.touches.length !== 1) return;
+        touchStartX = ev.touches[0].clientX;
+        touchStartY = ev.touches[0].clientY;
+        touchStartPan = (manualPan !== null) ? manualPan : clamp(currentP / 0.9, 0, 1);
+        draggingHoriz = false;
+      }, { passive: true });
+      canvas.addEventListener('touchmove', function (ev) {
+        if (!ev.touches || ev.touches.length !== 1) return;
+        var dx = ev.touches[0].clientX - touchStartX;
+        var dy = ev.touches[0].clientY - touchStartY;
+        if (!draggingHoriz && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+          draggingHoriz = true;
+        }
+        if (draggingHoriz) {
+          manualPan = clamp(touchStartPan - dx / Math.max(160, canvas.clientWidth), 0, 1);
+          canvas.style.objectPosition = (manualPan * 100).toFixed(1) + '% center';
+        }
+      }, { passive: true });
+    }
+
+    function updateCameraPan(p) {
+      if (type === 'pipe') return;
+      var cw = canvas.clientWidth, ch = canvas.clientHeight;
+      if (!cw || !ch) return;
+      var naturalW = ch * (canvas.width / canvas.height);
+      if (cw < naturalW - 4) {
+        var autoPan = clamp(p / 0.90, 0, 1);
+        var pan = (manualPan !== null) ? manualPan : autoPan;
+        canvas.style.objectPosition = (pan * 100).toFixed(1) + '% center';
+      } else {
+        canvas.style.objectPosition = '';
+      }
+    }
+
     function loop(now) {
       if (!visible) { rafId = null; return; }
       if (startedAt === null) startedAt = now;
       var elapsed = (now - startedAt) / 1000;
 
       var targetP = REDUCED ? 0.45 : computeScrollProgress(anchor);
+      if (Math.abs(targetP - currentP) > 0.03) manualPan = null;
       currentP += (targetP - currentP) * 0.16;
       var speed = Math.abs(currentP - lastP) * 28;
       lastP = currentP;
@@ -670,6 +710,7 @@
       if (now - lastFrame >= interval) {
         lastFrame = now;
         drawFn(elapsed, now / 1000, currentP, clamp(speed, 0, 1.5));
+        updateCameraPan(currentP);
       }
       if (!REDUCED) {
         rafId = requestAnimationFrame(loop);
@@ -678,6 +719,7 @@
 
     if (REDUCED || !('IntersectionObserver' in window)) {
       drawFn(2, 0, 0.45, 0);
+      updateCameraPan(0.45);
       if (!REDUCED) {
         visible = true;
         rafId = requestAnimationFrame(loop);
@@ -686,6 +728,7 @@
     }
 
     drawFn(0, 0, currentP, 0);
+    updateCameraPan(currentP);
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
