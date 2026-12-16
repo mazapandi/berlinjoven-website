@@ -375,15 +375,19 @@
       px(c, 38, 17, 10, 10, '#EE9BB9');
       px(c, 39, 18, 6, 2, '#FFD9E8');
 
+      // Traveling bulge showing Carlos inside the tube from top-right -> left -> down!
+      // Only visible while actively traversing the chute (0.01 .. 0.99) so there is never a duplicate Carlos!
       var p = REDUCED ? 0.5 : clamp(scrollP, 0, 1);
-      if (p < 0.14) {
-        drawBulgeV(c, 322, 10, (p / 0.14) * 20);
-      } else if (p < 0.86) {
-        var hp = (p - 0.14) / 0.72;
-        drawBulgeH(c, 324 - hp * 282, 17, 10);
-      } else {
-        var vp = (p - 0.86) / 0.14;
-        drawBulgeV(c, 38, 10, 20 + vp * (H - 18));
+      if (p > 0.01 && p < 0.99) {
+        if (p < 0.14) {
+          drawBulgeV(c, 322, 10, (p / 0.14) * 20);
+        } else if (p < 0.86) {
+          var hp = (p - 0.14) / 0.72;
+          drawBulgeH(c, 324 - hp * 282, 17, 10);
+        } else {
+          var vp = (p - 0.86) / 0.14;
+          drawBulgeV(c, 38, 10, 20 + vp * (H - 18));
+        }
       }
     };
   }
@@ -490,15 +494,16 @@
       px(c, 53, streetY - 24, 4, 14, '#6F4A60');
       px(c, 54, streetY - 22, 2, 10, '#8A4868');
 
-      if (scrollP < 0.14) {
-        drawBulgeV(c, 38, 10, (scrollP / 0.14) * (streetY - 24));
+      // Left pipe arrival bulge ONLY after chute above has handed off (scrollP 0.01 -> 0.16)
+      if (scrollP > 0.01 && scrollP < 0.16) {
+        drawBulgeV(c, 38, 10, ((scrollP - 0.01) / 0.15) * (streetY - 22));
       }
 
-      // SKATER CARLOS WITH BEER
+      // SKATER CARLOS WITH BEER: emerges right as the bulge exits the left pipe mouth (0.14 -> 0.88)
       var rightMouthX = 320;
-      if (scrollP > 0.08 && scrollP < 0.90) {
-        var sp = clamp((scrollP - 0.08) / 0.80, 0, 1);
-        var cx = Math.round(48 + sp * (rightMouthX - 44));
+      if (scrollP >= 0.14 && scrollP < 0.90) {
+        var sp = clamp((scrollP - 0.14) / 0.74, 0, 1);
+        var cx = Math.round(46 + sp * (rightMouthX - 42));
         var cy = streetY - 2;
         c.save();
         c.beginPath();
@@ -601,8 +606,9 @@
       px(c, 25, dropY, 2, 3, '#A6D4DE');
       px(c, 29, 62 + Math.round(((tick * 34 + 12) % 24)), 2, 3, '#7CB5C4');
 
-      if (scrollP < 0.16) {
-        drawBulgeV(c, 22, 10, (scrollP / 0.16) * 52);
+      // Bulge popping down out of the catacomb ceiling pipe (0.01 -> 0.15)
+      if (scrollP > 0.01 && scrollP < 0.16) {
+        drawBulgeV(c, 22, 10, ((scrollP - 0.01) / 0.15) * 54);
       }
 
       // Luminous pastel-teal subterranean canal water
@@ -618,21 +624,39 @@
         }
       }
 
-      var kp = clamp((scrollP - 0.06) / 0.84, 0, 1);
-      var kayakX = Math.round(28 + kp * 218);
-      drawKayakCarlos(c, kayakX, waterY + 10, tick, speed, true);
+      // Carlos emerges from pipe splash (0.14) and rows ALL the way off the right edge until disappearing!
+      if (scrollP >= 0.13) {
+        var kp = clamp((scrollP - 0.13) / 0.85, 0, 1);
+        var kayakX = Math.round(14 + kp * (W + 22));
+        if (kayakX < W + 24) {
+          drawKayakCarlos(c, kayakX, waterY + 10, tick, speed, true);
+        }
+      }
     };
   }
 
   /* ─────────────────────────────────────────────────────────────────────────
      SCENE RUNNER
      ───────────────────────────────────────────────────────────────────────── */
-  function computeScrollProgress(canvas) {
+  /* Per-scene scroll windows so Pipe Chute hands off cleanly to Kreuzberg (zero overlap!) */
+  function computeScrollProgress(canvas, type) {
     var rect = canvas.getBoundingClientRect();
     var vh = window.innerHeight || 800;
-    // Starts at 0 when canvas enters lower screen, reaches 1 right as canvas reaches top bar (fully visible!)
     var startTop = vh * 0.86;
     var endTop = 58;
+    if (type === 'pipe') {
+      // Finish the horizontal chute early (by upper-mid screen) BEFORE Kreuzberg starts!
+      startTop = vh * 0.90;
+      endTop = vh * 0.36;
+    } else if (type === 'kreuzberg') {
+      // Wait until the chute above has handed off, then drop down left pipe & skate across!
+      startTop = vh * 0.56;
+      endTop = 50;
+    } else if (type === 'catacombs') {
+      // Row all the way across & off the right edge before leaving viewport
+      startTop = vh * 0.85;
+      endTop = 64;
+    }
     var span = startTop - endTop;
     if (span <= 0) return 0.5;
     return clamp((startTop - rect.top) / span, 0, 1);
@@ -651,7 +675,7 @@
     var startedAt = null;
     var visible = false;
     var rafId = null;
-    var currentP = REDUCED ? 0.45 : computeScrollProgress(anchor);
+    var currentP = REDUCED ? 0.45 : computeScrollProgress(anchor, type);
     var lastP = currentP;
     var lastFrame = 0;
 
@@ -699,7 +723,7 @@
       if (startedAt === null) startedAt = now;
       var elapsed = (now - startedAt) / 1000;
 
-      var targetP = REDUCED ? 0.45 : computeScrollProgress(anchor);
+      var targetP = REDUCED ? 0.45 : computeScrollProgress(anchor, type);
       if (Math.abs(targetP - currentP) > 0.03) manualPan = null;
       currentP += (targetP - currentP) * 0.16;
       var speed = Math.abs(currentP - lastP) * 28;
