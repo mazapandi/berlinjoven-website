@@ -151,7 +151,10 @@ button { font: inherit; }
 }
 .hero-portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
 .hero-portrait figcaption {
-  margin-top: 12px; font-size: .85rem; color: var(--muted); text-align: center;
+  margin-top: 12px; font-size: .9rem; line-height: 1.4; color: var(--muted); text-align: center;
+}
+.hero-portrait figcaption strong {
+  display: block; font-size: 1.08rem; font-weight: 800; color: var(--ink); margin-bottom: 2px;
 }
 
 /* Quick chapter jump pills (clean, quiet, non-boxy) */
@@ -539,10 +542,20 @@ button { font: inherit; }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .hero-grid, .map-card, .about-grid, .steps-grid { grid-template-columns: 1fr; }
-  .hero-portrait { order: -1; align-items: flex-start; }
-  .hero-portrait-frame { max-width: 112px; border-radius: 999px; }
-  .hero-portrait figcaption { display: none; }
+  .hero-grid, .map-card, .about-grid, .steps-grid { grid-template-columns: 1fr; gap: 22px; }
+  .hero-portrait {
+    order: -1;
+    flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px;
+    width: 100%;
+  }
+  .hero-portrait-frame {
+    width: 138px; max-width: 138px; flex: 0 0 138px;
+    border-radius: 22px;
+  }
+  .hero-portrait figcaption {
+    margin-top: 0; text-align: left; font-size: .95rem; line-height: 1.38;
+  }
+  .hero-portrait figcaption strong { font-size: 1.18rem; margin-bottom: 4px; }
 }
 @media (max-width: 760px) {
   .nav-links { display: none; }
@@ -624,7 +637,7 @@ button { font: inherit; }
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="intro-title">Bienvenido a mi Berlín.<span>Vamos a construir el tuyo.</span></h1>
-          <p class="hero-lead">Soy Carlos, llevo más de ocho años viviendo aquí y te ayudo a descubrir la ciudad a pie y en kayak, conmigo o con gente en la que confío. Empezamos en el río, bajamos a Kreuzberg y el Muro, y llegamos hasta las rutas privadas fuera de las guías.</p>
+          <p class="hero-lead">Soy Carlos, llevo más de ocho años viviendo aquí y te ayudo a descubrir la ciudad a pie y en kayak, conmigo o con gente en la que confío.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="https://wa.me/4915567304172?text=%C2%A1Hola%2C%20Carlos!%20Quiero%20que%20construyamos%20mi%20visita%20a%20Berl%C3%ADn." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
             <a class="btn-secondary" href="#nivel-1">Ver todos los tours</a>
@@ -640,7 +653,7 @@ button { font: inherit; }
           <div class="hero-portrait-frame">
             <img src="img/carlos-avatar.jpg?v=2" alt="Carlos Maza en Berlín">
           </div>
-          <figcaption>Carlos Maza, tu guía local en Berlín</figcaption>
+          <figcaption><strong>Carlos Maza</strong>Guía turístico en Berlín<br>y alrededores</figcaption>
         </figure>
       </div>
 
