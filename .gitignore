@@ -2,3 +2,9 @@
 .netlify/
 .impeccable/
 map/
+PRODUCT.md
+DESIGN.md
+.env
+.env.*
+*.pem
+*.key

@@ -511,6 +511,13 @@ const TOUR_ANCHORS = {
 };
 
 const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const safeUrl = u => {
+  const s = (u || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[a-z0-9_./-]+$/i.test(s) && !s.startsWith('//')) return s;
+  return '';
+};
 const slugify = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const map = new maplibregl.Map({
@@ -861,7 +868,8 @@ fetch('places.json', { cache: 'no-cache' })
       const slug = p.slug || (slugify(p.name) + '-' + idx);
       p._slug = slug;
       const meta = CATS[p.category] || { label: p.category, color: '#24222D' };
-      const gmapsUrl = p.gmaps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat + ',' + p.lng));
+      const gmapsUrl = safeUrl(p.gmaps) || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat + ',' + p.lng));
+      const photoUrl = safeUrl(p.photo);
       const tourSlug = p.tour && TOUR_ANCHORS[p.tour] ? TOUR_ANCHORS[p.tour] : '';
 
       const el = document.createElement('div');
@@ -872,7 +880,7 @@ fetch('places.json', { cache: 'no-cache' })
 
       const popupNode = document.createElement('div');
       popupNode.innerHTML =
-        (p.photo ? `<img class="pop-photo" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '') +
+        (photoUrl ? `<img class="pop-photo" src="${esc(photoUrl)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '') +
         `<div class="pop-meta"><span class="pop-sw" style="background:${meta.color}"></span>${esc(meta.label)}${p.neighborhood ? ' · ' + esc(p.neighborhood) : ''}</div>` +
         `<h4 class="pop-title">${esc(p.name)}</h4>` +
         (p.featured ? `<div class="pop-feat">★ Recomendación destacada</div>` : '') +
